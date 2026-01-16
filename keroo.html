@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AO.coach — Turn Strategy Into Impact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- BRANDING (STRICT LOGO COLORS) --- */
+    :root {
+      /* Logo Colors */
+      --navy: #031B4E;
+      --blue: #0099FF;
+      
+      /* Palette Derivatives */
+      --navy-light: #052c7a;
+      --blue-soft: #e0f2ff;
+      --blue-gradient: linear-gradient(135deg, #0099FF 0%, #0066cc 100%);
+      
+      --white: #ffffff;
+      --off-white: #f8faff;
+      --text-main: #031B4E;
+      --text-body: #536b8e;
+      
+      --shadow-soft: 0 10px 40px -10px rgba(0, 153, 255, 0.15);
+      --shadow-card: 0 2px 10px rgba(3, 27, 78, 0.04);
+      --radius: 12px;
+      
+      --font: 'Manrope', sans-serif;
+    }
+
+    /* --- RESET --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+    ul { list-style: none; }
+    img { width: 100%; display: block; border-radius: var(--radius); }
+
+    /* --- TYPOGRAPHY --- */
+    h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--navy); }
+    h1 { font-size: clamp(3rem, 5vw, 4.5rem); margin-bottom: 24px; }
+    h2 { font-size: 2.5rem; margin-bottom: 20px; }
+    h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    p { color: var(--text-body); font-size: 1.1rem; margin-bottom: 20px; font-weight: 500; }
+
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 16px;
+      background: var(--blue-soft); padding: 6px 12px; border-radius: 30px;
+    }
+
+    .highlight { color: var(--blue); position: relative; }
+    
+    /* --- UTILITIES --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; position: relative; }
+    .bg-light { background-color: var(--off-white); }
+    .text-center { text-align: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* --- BUTTONS --- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; border: none; transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    
+    .btn-primary {
+      background: var(--blue-gradient); color: white;
+      box-shadow: 0 10px 20px rgba(0, 153, 255, 0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(0, 153, 255, 0.3);
+    }
+    
+    .btn-outline {
+      background: transparent; border: 2px solid var(--navy); color: var(--navy);
+    }
+    .btn-outline:hover {
+      background: var(--navy); color: white;
+    }
+
+    /* --- HEADER --- */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05); padding: 16px 0;
+    }
+    .nav-wrap { display: flex; justify-content: space-between; align-items: center; }
+    
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; color: var(--navy); }
+    .logo-mark {
+      width: 30px; height: 30px; background: var(--blue);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a { font-weight: 600; color: var(--text-body); font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--blue); }
+    @media (max-width: 900px) { .nav-links { display: none; } }
+
+    /* --- HERO --- */
+    .hero { padding: 140px 0 120px; overflow: hidden; }
+    .hero-bg {
+      position: absolute; top: -20%; right: -10%; width: 50%; height: 100%;
+      background: radial-gradient(circle, rgba(0,153,255,0.08) 0%, transparent 60%);
+      z-index: -1;
+    }
+
+    /* --- CARDS --- */
+    .card {
+      background: white; border-radius: 16px; padding: 40px;
+      box-shadow: var(--shadow-card); border: 1px solid rgba(0,0,0,0.04);
+      transition: 0.3s; height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--blue);
+    }
+    .icon {
+      width: 50px; height: 50px; background: var(--blue-soft); color: var(--blue);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 24px;
+    }
+
+    /* --- DIAGRAMS (Clean Tech Style) --- */
+    .diagram-panel {
+      background: white; border-radius: 20px; padding: 50px;
+      box-shadow: var(--shadow-soft); border: 1px solid rgba(3,27,78,0.05);
+      position: relative;
+    }
+    .diagram-panel::before {
+      content:''; position: absolute; top:0; left:0; width:100%; height:6px;
+      background: var(--blue-gradient);
+    }
+    
+    .ao-grid { display: grid; gap: 16px; text-align: center; font-weight: 700; color: white; font-size: 0.9rem; }
+    .box { padding: 14px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .bg-navy { background: var(--navy); }
+    .bg-blue { background: var(--blue); }
+    .bg-outline { border: 2px solid var(--navy); color: var(--navy); }
+    
+    /* Mountain Viz */
+    .mountain-wrap {
+      height: 300px; width: 100%; position: relative;
+      border-bottom: 2px solid var(--text-body);
+    }
+    .flag {
+      position: absolute; padding: 6px 14px; background: white;
+      border: 1px solid var(--blue); border-radius: 50px;
+      font-weight: 700; color: var(--navy); font-size: 0.8rem;
+      transform: translate(-50%, -100%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .flag::after {
+      content:''; position: absolute; left: 50%; bottom: -100px; width: 1px; height: 100px;
+      background: repeating-linear-gradient(to bottom, var(--blue) 0, var(--blue) 5px, transparent 5px, transparent 10px);
+    }
+
+    /* --- IMAGES & MOCKUPS --- */
+    .img-hover-effect {
+      position: relative; border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .img-hover-effect img {
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .img-hover-effect:hover img { transform: scale(1.05); }
+
+    /* Book 3D */
+    .book-cover {
+      width: 200px; height: 300px; background: var(--navy);
+      border-radius: 4px 12px 12px 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: white; text-align: center; padding: 20px;
+      box-shadow: 20px 20px 60px rgba(0,0,0,0.15);
+      position: relative; z-index: 2; margin: 0 auto;
+    }
+    .book-spine {
+      position: absolute; top:0; left:0; width: 12px; height: 100%;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* --- CHECKLISTS --- */
+    .check-list li {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+      font-weight: 600; color: var(--navy);
+    }
+    .check {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--blue-soft);
+      color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.7rem;
+    }
+
+    /* --- CONTACT --- */
+    .contact-box {
+      background: var(--navy); border-radius: 24px; overflow: hidden;
+      color: white; display: grid; grid-template-columns: 1fr 1fr;
+    }
+    @media(max-width: 900px) { .contact-box { grid-template-columns: 1fr; } }
+    
+    .contact-content { padding: 60px; }
+    .contact-content h2 { color: white; }
+    .contact-content p { color: rgba(255,255,255,0.7); }
+    .contact-form { padding: 60px; background: rgba(255,255,255,0.05); }
+    
+    input, textarea {
+      width: 100%; padding: 16px; margin-bottom: 16px; border-radius: 8px; border: none;
+      background: white; font-family: inherit;
+    }
+
+    /* --- FOOTER --- */
+    footer { background: #021233; color: rgba(255,255,255,0.6); padding: 80px 0 40px; font-size: 0.9rem; }
+    .footer-head { color: white; font-weight: 700; margin-bottom: 20px; font-size: 1rem; }
+    .footer-links a:hover { color: var(--blue); }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">
+        <div class="logo-mark"></div>
+        AO.coach
+      </a>
+      <nav class="nav-links">
+        <a href="#system">The System</a>
+        <a href="#ao-os">AO-OS</a>
+        <a href="#coaching">Coaching</a>
+        <a href="#book">The Book</a>
+        <a href="#proof">Proof</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Schedule Intro</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Execution-Driven • Boardroom-Led</span>
+        <h1>Turn Strategy Into <br><span class="highlight">Measurable Impact</span>.</h1>
+        <p>
+          In large organizations dependent on technology, accountability is broken. 
+          We fix it with an integrated system: <strong>AO-OS, Executive Coaching, and a Codified Playbook</strong>.
+        </p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="#ao-os" class="btn btn-primary">Explore AO-OS</a>
+          <a href="#coaching" class="btn btn-outline">Executive Coaching</a>
+        </div>
+        <div style="margin-top: 40px; display:flex; gap: 30px;">
+           <div>
+             <h3 style="color:var(--blue); margin-bottom:0; font-size:1.8rem;">90 Days</h3>
+             <span style="font-size:0.9rem; color:var(--text-body);">Time to Impact</span>
+           </div>
+           <div>
+             <h3 style="color:var(--blue); margin-bottom:0; font-size:1.8rem;">100%</h3>
+             <span style="font-size:0.9rem; color:var(--text-body);">Outcome Aligned</span>
+           </div>
+        </div>
+      </div>
+      
+      <div class="img-hover-effect">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Strategy Team Meeting">
+      </div>
+    </div>
+  </section>
+
+  <section id="system" class="section bg-light">
+    <div class="container">
+      <div class="text-center" style="max-width: 700px; margin: 0 auto 60px;">
+        <span class="eyebrow">Integrated System</span>
+        <h2>Three parts, one outcome.</h2>
+        [cite_start]<p>Align vision, governance, and leadership behavior into one practical model [cite: 1-5].</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>AO-OS Operating System</h3>
+          <p>Align the business along Value Streams. End-to-end accountability enables quick execution.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span> Value Streams on Platform</li>
+            <li><span class="check">✓</span> Quarterly Business Reviews</li>
+          </ul>
+          <a href="#ao-os" style="color:var(--blue); font-weight:700; display:inline-block; margin-top:20px;">Explore Model →</a>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Executive Coaching</h3>
+          <p>Shift from annual planning to quarterly strategic goals. Incrementally realize your vision.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span> North Star Vision</li>
+            <li><span class="check">✓</span> State Variables Analysis</li>
+          </ul>
+          <a href="#coaching" style="color:var(--blue); font-weight:700; display:inline-block; margin-top:20px;">View Process →</a>
+        </div>
+
+        <div class="card">
+          <div class="icon">📘</div>
+          <h3>The Playbook</h3>
+          <p>"Startup Speed @ Enterprise". The codified spine to make the system teachable and repeatable.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span> Adoption Checklists</li>
+            <li><span class="check">✓</span> Governance Primers</li>
+          </ul>
+          <a href="#book" style="color:var(--blue); font-weight:700; display:inline-block; margin-top:20px;">See Book →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ao-os" class="section">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Operating Model</span>
+        <h2>AO-OS: Where strategy becomes flow.</h2>
+        <p>The solution to broken accountability is to align the business along <strong>Value Streams</strong>. [cite_start]This ensures end-to-end accountability with a Value Stream Owner [cite: 33-38].</p>
+        
+        <div style="background:var(--off-white); padding:24px; border-radius:12px; margin-top:30px;">
+          <ul class="check-list">
+            [cite_start]<li><span class="check">✓</span> <strong>Quarterly Goals:</strong> Mirrors Silicon Valley funding cycles[cite: 50].</li>
+            <li><span class="check">✓</span> <strong>QBRs:</strong> Did we deliver? [cite_start]Does it move state variables? [cite: 52-57].</li>
+            [cite_start]<li><span class="check">✓</span> <strong>Chapters:</strong> Horizontal excellence (Data, Security)[cite: 62].</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="diagram-panel">
+        <div class="ao-grid">
+          <div style="margin-bottom:20px; color:var(--navy);">Achieving Outcomes @ Enterprise</div>
+          
+          <div style="display:grid; gap:10px; width:80%; margin:0 auto 20px;">
+            <div class="box bg-navy">Organization Vision</div>
+            <div class="box bg-navy">Organization Strategy</div>
+          </div>
+          
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:15px;">
+            <div style="border:2px solid var(--navy); padding:10px; border-radius:10px; display:grid; grid-template-columns:1fr auto; gap:10px;">
+              <div style="display:grid; gap:10px;">
+                <div class="box bg-blue">Value Streams</div>
+                <div class="box bg-blue">Platforms</div>
+                <div class="box bg-blue">Quarterly Goals</div>
+              </div>
+              <div class="box bg-navy" style="writing-mode: vertical-lr; transform: rotate(180deg);">QBR</div>
+            </div>
+            <div class="box bg-outline" style="writing-mode: vertical-lr; transform: rotate(180deg);">Showcase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coaching" class="section bg-light">
+    <div class="container text-center">
+      <span class="eyebrow">AO-ECM</span>
+      <h2>Incrementally Realizing Vision</h2>
+      [cite_start]<p style="margin: 0 auto 50px;">From "Today's Challenges" to "North Star Vision". Capture state variables and respond to change [cite: 66-70].</p>
+      
+      <div style="max-width:900px; margin:0 auto;">
+        <div class="mountain-wrap">
+          <svg width="100%" height="100%" viewBox="0 0 1000 300" preserveAspectRatio="none">
+             <path d="M0,300 C200,300 300,200 500,100 S800,50 1000,300 Z" 
+                   fill="rgba(0, 153, 255, 0.1)" stroke="#0099FF" stroke-width="3"/>
+             <path d="M100,300 C200,300 300,200 500,100 S800,50 1000,300" 
+                   fill="none" stroke="#031B4E" stroke-dasharray="10,10" stroke-width="2"/>
+          </svg>
+          <div class="flag" style="left: 10%; bottom: 20px;">Today's Challenges</div>
+          <div class="flag" style="left: 50%; bottom: 130px;">Key Result</div>
+          <div class="flag" style="left: 80%; bottom: 250px; background:var(--navy); color:white; border:none;">North Star Vision</div>
+        </div>
+        
+        <div class="grid-3" style="margin-top:40px; text-align:left;">
+          <div>
+            <h3>1. North Star</h3>
+            <p>Define the desired future state. Example: "To provide access to the world's information in one click."</p>
+          </div>
+          <div>
+            <h3>2. State Variables</h3>
+            <p>Measurable factors defining current state (Revenue, Profit). Determine strategic intervention.</p>
+          </div>
+          <div>
+            <h3>3. End of Cycle</h3>
+            <p>Did it move the dial? Review North Star and reset for next cycle.</p>
+          </div>
+        </div>
+        
+        <div style="margin-top:40px;">
+          <a href="#artifacts" class="btn btn-outline">View Coaching Templates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="container grid-2">
+      <div style="text-align:center;">
+        <div class="book-cover">
+          <div class="book-spine"></div>
+          <h3 style="color:white; margin-top:40px;">STARTUP SPEED<br>@<br>ENTERPRISE</h3>
+          <p style="color:rgba(255,255,255,0.7); font-size:0.8rem; margin-top:20px;">Gerald O'Connor</p>
+        </div>
+        <h3 style="margin-top:30px;">The Playbook</h3>
+        <p style="font-size:0.9rem;">Adoption checklists & governance primers.</p>
+        <a href="https://www.amazon.com/Start-Up-Speed-Enterprise-Achieving/dp/B0DHRCQVMF" target="_blank" class="btn btn-primary">Buy on Amazon</a>
+      </div>
+      
+      <div class="img-hover-effect">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="AO App Dashboard">
+        <div style="padding:30px;">
+          <h3>Execution in your pocket</h3>
+          <p>The AO App. Track State Variables and Quarterly Goals in real-time.</p>
+          <a href="#contact" class="btn btn-outline">Get App Access</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container" style="margin-bottom:100px;">
+    <div class="contact-box">
+      <div class="contact-content">
+        <span class="eyebrow" style="background:rgba(255,255,255,0.1); color:white;">Contact Us</span>
+        <h2>Ready to Execute?</h2>
+        <p>Share your context and we’ll explore if AO.coach is the right fit for your transformation.</p>
+        <ul style="margin-top:30px; color:white;">
+          <li style="margin-bottom:10px;">✉️ gerald@ao.coach</li>
+          <li>📅 Book a C-Suite Seminar</li>
+        </ul>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm">
+          <input type="text" placeholder="Name" required>
+          <input type="email" placeholder="Work Email" required>
+          <textarea rows="4" placeholder="How can we help? (e.g. 90-day pilot)"></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <div class="logo" style="color:white; margin-bottom:20px;">
+            <div class="logo-mark"></div> AO.coach
+          </div>
+          <p style="font-size:0.9rem; color:rgba(255,255,255,0.5);">
+            Turn strategy into impact. Proven in global banking.
+          </p>
+        </div>
+        <div>
+          <div class="footer-head">Product</div>
+          <ul class="footer-links">
+            <li><a href="#system">The System</a></li>
+            <li><a href="#ao-os">AO-OS</a></li>
+            <li><a href="#coaching">Executive Coaching</a></li>
+            <li><a href="#book">The Book</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-head">Resources</div>
+          <ul class="footer-links">
+            <li><a href="#proof">Proof Artifacts</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:60px; font-size:0.8rem; color:rgba(255,255,255,0.3);">
+        © 2025 AO.coach. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = `mailto:gerald@ao.coach?subject=Inquiry&body=Hello`;
+    });
+  </script>
+
+</body>
+</html>

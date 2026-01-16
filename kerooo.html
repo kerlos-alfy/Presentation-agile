@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agile Prime | The Golden Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050505; --bg2: #070707;
+      --gold: #d4af37; --gold2: #ffd700;
+      --text: #fff;
+      --stroke: rgba(255,255,255,0.12);
+      --glass: rgba(15,15,15,0.78);
+      --ease-luxe: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --gold-glow: drop-shadow(0 0 4px rgba(212,175,55,0.7));
+      --gold-glow-2: drop-shadow(0 0 12px rgba(212,175,55,0.35));
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; /* Hide Default Cursor */ }
+    
+    html, body { 
+      height: 100%; 
+      /* Improved mobile height handling */
+      min-height: 100vh;
+      min-height: 100dvh; 
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 120%, rgba(18,18,18,1) 0%, rgba(0,0,0,1) 70%);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- Custom Cursor --- */
+    .cursor-dot, .cursor-circle {
+      position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+      pointer-events: none; z-index: 9999; border-radius: 50%;
+    }
+    .cursor-dot { width: 6px; height: 6px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .cursor-circle {
+      width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3);
+      transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+    /* Hover State for Cursor */
+    body.hovering .cursor-circle {
+      width: 60px; height: 60px;
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.05);
+      mix-blend-mode: screen;
+    }
+
+    /* --- Background FX --- */
+    .fog-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle at 30% 110%, rgba(80,60,10,0.18), transparent 55%),
+                  radial-gradient(circle at 70% 120%, rgba(255,215,0,0.08), transparent 50%),
+                  radial-gradient(circle at 50% 120%, rgba(20,20,20,1) 0%, rgba(0,0,0,1) 80%);
+      opacity: .95;
+    }
+
+    @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 0 100px; } }
+    .grid-lines {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100px 100px; opacity: 0.55;
+      mask-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,1), rgba(0,0,0,0.25) 55%, rgba(0,0,0,0) 80%);
+      animation: gridMove 40s linear infinite; /* Living Background */
+    }
+
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.20'/%3E%3C/svg%3E");
+      opacity: .08; mix-blend-mode: overlay;
+    }
+
+    /* --- Header --- */
+    header {
+      height: 90px; padding: 0 60px; display: flex; justify-content: space-between; align-items: center; z-index: 100; position: relative;
+    }
+    header:after {
+      content:""; position:absolute; left:60px; right:60px; bottom:0; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); opacity:.55;
+    }
+    .brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: 1px; color: #fff; text-transform: uppercase; display:flex; align-items: baseline; gap: 8px; }
+    .brand span { color: var(--gold); filter: var(--gold-glow-2); }
+    .page-indicator { font-family: 'Manrope'; font-size: 0.9rem; color: rgba(255,255,255,0.55); letter-spacing: 0.22em; display:flex; align-items:center; gap: 10px; user-select:none; }
+    .page-indicator b { color: var(--gold); font-size: 1.2rem; filter: var(--gold-glow); }
+
+    /* --- Stage --- */
+    .stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 18px 0; perspective: 2000px; /* Enhanced Depth */ }
+
+    .slide-wrapper {
+      position: relative; width: min(1180px, 80vw); height: min(680px, 70vh);
+      display: grid; grid-template-columns: 55% 45%; align-items: center;
+      transform: translateY(8px); opacity: 0; pointer-events: none;
+      transition: opacity .55s var(--ease-soft), transform .8s var(--ease-luxe);
+    }
+    .slide-wrapper.active { opacity: 1; transform: translateY(0); pointer-events: all; }
+
+    .lines-svg { position: absolute; inset: -18px; width: calc(100% + 36px); height: calc(100% + 36px); z-index: 50; pointer-events: none; overflow: visible; }
+    .draw-path { fill: none; stroke: var(--gold); stroke-width: 1.35; stroke-dasharray: 3200; stroke-dashoffset: 3200; filter: var(--gold-glow-2); opacity: .9; transition: stroke-dashoffset 2.1s var(--ease-luxe); }
+    .active .draw-path { stroke-dashoffset: 0; transition-delay: 0.2s; }
+
+    .img-box {
+      position: relative; width: 100%; height: 100%; overflow: hidden; z-index: 1; border-radius: 4px;
+      /* Initial State */
+      transform: scale(0.95); opacity: 0;
+      transition: opacity 1.05s var(--ease-luxe), transform 0.1s linear; 
+      box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+    }
+    .active .img-box { opacity: 1; transform: scale(1); }
+    
+    .img-box:before{ content:""; position:absolute; inset:0; background: radial-gradient(circle at 30% 15%, rgba(212,175,55,0.18), transparent 45%), linear-gradient(180deg, rgba(0,0,0,0.10), rgba(0,0,0,0.65)); z-index:2; pointer-events:none; }
+
+    .slide-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); transition: transform 2.1s ease-out, filter 1.6s ease-out; filter: brightness(0.6) contrast(1.1) grayscale(10%); }
+    .active .slide-img { transform: scale(1); filter: brightness(0.9) contrast(1.05) grayscale(0%); }
+
+    .text-box {
+      position: relative; z-index: 10; margin-left: -82px; padding: 52px 52px 46px; max-height: 95%;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--glass); backdrop-filter: blur(34px);
+      border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--gold);
+      box-shadow: 0 40px 90px rgba(0,0,0,0.75);
+      opacity: 0; transform: translateX(60px);
+      transition: opacity .9s var(--ease-luxe), transform 1s var(--ease-luxe);
+    }
+    .active .text-box { opacity: 1; transform: translateX(0); transition-delay: 0.30s; }
+    .text-box:before{ content:""; position:absolute; inset:0; background: linear-gradient(120deg, rgba(255,255,255,0.05), transparent 40%); pointer-events:none; opacity:.8; }
+
+    .anim-wrap { overflow: hidden; display: block; margin-bottom: 8px; }
+    .label { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.34em; text-transform: uppercase; display: block; transform: translateY(110%); transition: transform 0.85s var(--ease-soft) 0.55s; filter: var(--gold-glow-2); }
+    .title { font-family: 'Playfair Display', serif; font-size: 2.5rem; line-height: 1.08; color: #fff; transform: translateY(110%); transition: transform 0.9s var(--ease-soft) 0.64s; text-shadow: 0 18px 50px rgba(0,0,0,0.55); }
+    .title i { font-style: italic; color: rgba(255,255,255,0.62); }
+    .desc { font-size: 0.96rem; line-height: 1.75; color: rgba(255,255,255,0.78); margin-top: 18px; opacity: 0; transform: translateY(18px); transition: opacity .85s var(--ease-soft) 0.82s, transform .85s var(--ease-soft) 0.82s; }
+    .active .label, .active .title { transform: translateY(0); }
+    .active .desc { opacity: 1; transform: translateY(0); }
+
+    /* --- Content Modules --- */
+    .grid-container { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; opacity: 0; transform: translateY(10px); transition: opacity .9s var(--ease-soft) 0.95s, transform .9s var(--ease-soft) 0.95s; }
+    .active .grid-container { opacity:1; transform: translateY(0); }
+    .grid-item { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 10px 12px; display:flex; flex-direction:column; gap: 4px; transition: transform .25s ease; }
+    .grid-item strong { font-size: 0.85rem; color:#fff; font-weight: 600; }
+    .grid-item span { font-size: 0.78rem; color: rgba(255,255,255,0.70); }
+    .grid-item:hover { transform: translateY(-2px); border-color: rgba(212,175,55,0.35); background: rgba(212,175,55,0.08); }
+
+    .scroll-list { margin-top: 14px; overflow-y: auto; padding-right: 12px; max-height: 34vh; opacity: 0; transition: opacity 1s ease 1.02s; border-top: 1px solid rgba(255,255,255,0.10); padding-top: 14px; }
+    .active .scroll-list { opacity: 1; }
+    .scroll-list::-webkit-scrollbar { width: 4px; }
+    .scroll-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 10px; }
+    .scroll-list::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+    .list-row { display:flex; align-items:center; justify-content:space-between; gap: 12px; font-size: 0.9rem; color: rgba(255,255,255,0.86); padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); margin-bottom: 8px; transition: transform .22s ease; text-decoration: none; /* No underline */ cursor: none; /* Use custom cursor */ }
+    .list-row:hover { transform: translateX(4px); border-color: rgba(212,175,55,0.35); background: rgba(212,175,55,0.07); }
+    .row-cat { font-size: 0.7rem; text-transform: uppercase; color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.10); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+
+    .simple-item { padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); margin-bottom: 8px; }
+    .simple-item p { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+
+    /* --- UPDATED CLIENT GRID STYLES --- */
+    .client-grid-area {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr); /* Changed to 3 columns for logos */
+      gap: 12px;
+      margin-top: 10px; opacity: 0; transform: translateY(10px);
+      transition: opacity .9s var(--ease-soft) 0.98s, transform .9s var(--ease-soft) 0.98s;
+      max-height: 35vh; overflow-y: auto; padding-right: 5px;
+    }
+    .client-grid-area::-webkit-scrollbar { width: 3px; }
+    .client-grid-area::-webkit-scrollbar-thumb { background: var(--gold); }
+    .active .client-grid-area { opacity:1; transform: translateY(0); }
+
+    .client-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      height: 80px; /* Fixed height for logo boxes */
+      display: flex; align-items: center; justify-content: center;
+      transition: 0.25s ease;
+      padding: 10px;
+    }
+    
+    /* Logo Image Styling */
+    .client-logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      opacity: 0.8;
+      /* PRO TIP: Enable this filter if your logos are colored and you want them white initially.
+         filter: brightness(0) invert(1); 
+      */
+      transition: all 0.25s ease;
+    }
+
+    .client-item:hover {
+      transform: translateY(-2px);
+      background: rgba(212, 175, 55, 0.15); /* Subtle gold background */
+      border-color: var(--gold);
+    }
+    
+    .client-item:hover .client-logo-img {
+      opacity: 1;
+      /* Hover filter: Turns the white logo into Gold */
+      filter: brightness(0) sepia(1) hue-rotate(5deg) saturate(6) contrast(1.2) var(--gold-glow);
+    }
+
+
+    /* Filter Bar */
+    .filter-bar{ margin-top: 14px; display:flex; align-items:center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); opacity: 0; transform: translateY(10px); transition: opacity .9s var(--ease-soft) 0.95s, transform .9s var(--ease-soft) 0.95s; }
+    .active .filter-bar{ opacity:1; transform: translateY(0); }
+    .filter-title{ font-size: 0.78rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,0.65); display:flex; align-items:center; gap: 10px; }
+    .filter-title b{ color: var(--gold); filter: var(--gold-glow); letter-spacing: .12em; font-weight: 600; }
+    .filter-select{ appearance: none; background: rgba(0,0,0,0.35); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 38px 8px 14px; font-size: 0.82rem; outline: none; cursor: none; transition: .25s ease; }
+    .filter-select:hover{ border-color: rgba(212,175,55,0.35); box-shadow: 0 0 18px rgba(212,175,55,0.12); }
+    .filter-wrap{ position:relative; }
+    .filter-wrap:after{ content:"▾"; position:absolute; right: 14px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.6); pointer-events:none; }
+
+    /* Nav */
+    .nav-area { position: fixed; bottom: 0; left: 0; width: 100%; height: 100px; display: flex; justify-content: flex-end; align-items: center; padding: 0 60px; z-index: 100; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.55)); backdrop-filter: blur(6px); }
+    .nav-btn { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #fff; font-size: 1.15rem; cursor: none; display: grid; place-items: center; transition: all 0.28s ease; border-radius: 50%; margin-left: 14px; user-select:none; }
+    .nav-btn:hover { background: var(--gold); border-color: var(--gold); color: #000; transform: scale(1.08); box-shadow: 0 0 22px rgba(212,175,55,0.22); }
+    .nav-line { flex: 1; height: 1px; background: rgba(255,255,255,0.12); margin-right: 40px; position: relative; }
+    .nav-progress { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--gold); box-shadow: 0 0 14px rgba(212,175,55,0.65); transition: width 0.75s var(--ease-soft); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      * { cursor: auto !important; }
+      .cursor-dot, .cursor-circle { display: none; }
+      header { padding: 0 20px; } header:after{ left:20px; right:20px; }
+      .slide-wrapper { width: 92vw; height: 82vh; grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
+      .text-box { margin-left: 0; margin-top: -28px; padding: 28px; backdrop-filter: blur(38px); max-height: 100%; }
+      .lines-svg { display: none; }
+      .nav-area { padding: 0 20px; height: 76px; }
+      .title { font-size: 2.05rem; }
+      .nav-btn { width: 44px; height: 44px; }
+    }
+    @media (max-width: 520px) {
+        /* 2 columns on mobile for clients */
+        .client-grid-area { grid-template-columns: repeat(2, 1fr); }
+        .grid-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="fog-layer"></div>
+  <div class="grid-lines"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="brand">Agile <span>Prime</span></div>
+    <div class="page-indicator"><b id="curr">01</b> / <span id="total">00</span></div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <div class="nav-area">
+    <div class="nav-line"><div class="nav-progress" id="prog"></div></div>
+    <button class="nav-btn" id="prevBtn" aria-label="Previous slide">←</button>
+    <button class="nav-btn" id="nextBtn" aria-label="Next slide">→</button>
+  </div>
+
+  <script>
+    /* --- DATA SOURCE --- */
+    const allSlides = [
+      {
+        type: "intro",
+        l: "Cover",
+        t: "Agile Prime <br><i>General Contracting.</i>",
+        d: "Built by Engineers. Powered by Our Workforce.<br>Main Contractor Profile.<br><b>UAE · Egypt · Saudi Arabia</b>",
+        img: "./assets/images/project-hero.png"
+      },
+      {
+        type: "simple",
+        l: "Corporate Overview",
+        t: "Who <br><i>We Are.</i>",
+        d: "Agile Prime is an engineering-led main contracting company delivering construction excellence through disciplined planning.",
+        items: [ "Unified civil, MEP, and interior execution", "Direct on-ground supervision", "Predictable timelines and consistent quality", "What we build… builds our name." ],
+        img: "./assets/images/project-hero11.jpg"
+      },
+      {
+        type: "simple",
+        l: "Our Identity",
+        t: "Engineering-Led <br><i>Execution.</i>",
+        d: "Qualified engineers leading all project stages with technical accuracy and structured supervision.",
+        items: [ "Informed decision-making across phases", "Proven regional experience", "Complex project handling" ],
+        img: "./assets/images/slide3.jpg"
+      },
+      {
+        type: "simple",
+        l: "In-House Workforce",
+        t: "Operational <br><i>Control.</i>",
+        d: "Strong in-house manpower across key trades, enabling disciplined delivery.",
+        items: [ "Civil · MEP · Finishing · QC", "Supervisors & Foremen", "Consistent workmanship" ],
+       img: "./assets/images/slide4.jpg"
+      },
+      {
+        type: "grid",
+        l: "Group Ecosystem",
+        t: "One Group. <br><i>Specialists.</i>",
+        d: "Empowered by a regional ecosystem of specialized companies.",
+        items: [
+          {h:"Rwad Al Mustaqbal", p:"Civil Works"}, {h:"Makany ", p:"MEP Contracting"},
+          {h:"Deft Experts", p:"Fit-Out & Acoustic"}, {h:"MTG Trading", p:"Materials"},
+          {h:"Ro Light", p:"Lighting"}, {h:"Agile Holding", p:"KSA Expansion"}
+        ],
+        img: "./assets/images/slide5.jpg"
+      },
+      {
+        type: "grid",
+        l: "Profile",
+        t: "Full-Spectrum <br><i>Services.</i>",
+        d: "We don’t outsource critical work. We own the outcome.",
+        items: [
+          {h:"Civil Works", p:"Structural"}, {h:"MEP Systems", p:"Mechanical"},
+          {h:"Interior Fit-Out", p:"Finishing"}, {h:"Site Supervision", p:"Project Control"}
+        ],
+        img: "./assets/images/slide6.jpg"
+      },
+      {
+        type: "intro",
+        l: "Vision & Mission",
+        t: "Strategic <br><i>Direction.</i>",
+        d: "<b>Vision:</b> Top 10 contracting firms in GCC by 2030.<br><b>Mission:</b> Delivering sustainable, innovative solutions through engineering excellence.",
+      img: "./assets/images/slide7.jpg"
+      },
+      {
+        type: "grid",
+        l: "Core Values",
+        t: "Our <br><i>Principles.</i>",
+        d: "The pillars of our operation.",
+        items: [
+          {h:"Integrity", p:"Honesty"}, {h:"Quality", p:"Excellence"},
+          {h:"Safety", p:"Priority"}, {h:"Time", p:"Commitment"},
+          {h:"Innovation", p:"Modernity"}, {h:"Sustainability", p:"Future"}
+        ],
+          img: "./assets/images/slide8.jpg"
+      },
+      {
+        // --- CLIENTS SECTION ---
+        type: "clients",
+        l: "Clients & Partners",
+        t: "Trusted <br><i>Partners.</i>",
+        d: "Trusted by leading developers across the region.",
+        items: [
+          { name: "EMAAR", logo: "./assets/images/logo/Adnan-Safarini.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/airport.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/al-fatim.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/binghati.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/bw.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/damac.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/ecc.jpg" },
+          { name: "EMAAR", logo: "./assets/images/logo/emaar.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/flora.webp" },
+          { name: "EMAAR", logo: "./assets/images/logo/images Topaz Bloom 2x scale.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/logo saudi.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/nakhel.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/somabay.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/orascom-seeklogo.png" },
+          { name: "EMAAR", logo: "./assets/images/logo/PALMLOGO.webp" },
+          { name: "EMAAR", logo: "./assets/images/logo/SEG.webp" },
+          { name: "EMAAR", logo: "./assets/images/logo/VICC-LogO.png" },
+        ],
+          img: "./assets/images/slide9.jpg"
+      },
+      {
+        type: "projects",
+        l: "Portfolio",
+        t: "Complete <i>Works.</i>",
+        d: "Comprehensive list of our executed projects across all sectors.",
+        items: [
+          {n:"DAMAC Paramount", c:"High-Rise", u:"project-damac-paramount.html"},
+          {n:"Address Sky View", c:"High-Rise", u:"project-address-sky-view.html"},
+          {n:"Address Fountain Views", c:"High-Rise", u:"project-address-fountain-views.html"},
+          {n:"Binghatti Skyrise", c:"High-Rise", u:"project-skyrise.html"},
+          {n:"Binghatti Skyblade", c:"High-Rise", u:"project-skyblade.html"},
+          {n:"Palm Jebel Ali", c:"Mega Dev", u:"project-palm-jebel-ali.html"},
+          {n:"Marassi Emaar", c:"Mega Dev", u:"project-marassi-emaar.html"},
+          {n:"CFC Mall", c:"Commercial", u:"project-cfc-mall.html"},
+          {n:"Dragon Mart Exp", c:"Commercial", u:"project-dragon-mart.html"},
+          {n:"Saudi German Hospital", c:"Healthcare", u:"project-saudi-german-hospital.html"},
+          {n:"Flora Hotel", c:"Hospitality", u:"project-flora-hotel.html"},
+          {n:"Rotana Jaddaf", c:"Hospitality", u:"project-rotana-jaddaf.html"},
+          {n:"Kempinski Halliburton", c:"Hospitality", u:"project-halliburton-kattameya.html"},
+          {n:"Town Square Dubai", c:"Community", u:"project-town-square.html"},
+          {n:"Westwood Grande", c:"Residential", u:"project-westwood-grande.html"},
+          {n:"Pearl House", c:"Residential", u:"project-pearl-house.html"},
+          {n:"Hyde Walk Residence", c:"Residential", u:"project-hyde-walk.html"},
+          {n:"Beach Walk Residence", c:"Residential", u:"project-beach-walk.html"},
+          {n:"Etisalat Data Center", c:"Industrial", u:"project-etisalat-data-center.html"},
+          {n:"Vertmont Tower", c:"Residential", u:"project-vertmont-jvc.html"},
+          {n:"Intercity Hotel", c:"Hospitality", u:"project-intercity-jaddaf.html"},
+          {n:"Luxor Imtiaz", c:"Residential", u:"project-luxor-imtiaz.html"},
+          {n:"Al Raha Residence", c:"Residential", u:"project-al-raha-residence.html"},
+          {n:"Al Wathba Tower", c:"High-Rise", u:"project-al-wathba-tower.html"}
+        ],
+          img: "./assets/images/slide10.jpg"
+      },
+      {
+        type: "simple",
+        l: "Manpower & Capacity",
+        t: "Execution <br><i>Power.</i>",
+        d: "Scalable manpower across UAE, Egypt & KSA.",
+        items: [
+          "Capacity: <b class='counter' data-target='750'>0</b>+ Workers",
+          "Engineers & Foremen",
+          "Skilled Tradesmen",
+          "Rapid Mobilization"
+        ],
+        img: "https://images.unsplash.com/photo-1591588582259-e675bd2e6088?q=80&w=1600"
+      },
+      {
+        type: "simple",
+        l: "Why Agile Prime",
+        t: "Competitive <br><i>Advantage.</i>",
+        d: "Why partners choose us.",
+        items: [ "Execution accountability", "Engineering-led management", "Disciplined supervision & quality control", "Trusted by major developers" ],
+       img: "./assets/images/slide11.jpg"
+      },
+      {
+        type: "intro",
+        l: "Closing",
+        t: "Agile <br><i>Prime.</i>",
+        d: "Engineering excellence. Execution ownership.<br><br><b>Built to deliver. Built to last.</b>",
+          img: "./assets/images/slide12.jpg"
+      }
+    ];
+
+    /* --- INIT VARIABLES --- */
+    const stage = document.getElementById('stage');
+    const currEl = document.getElementById('curr');
+    const totalEl = document.getElementById('total');
+    const progEl = document.getElementById('prog');
+    let currentIdx = 0;
+    let isAnimating = false;
+
+    totalEl.innerText = String(allSlides.length).padStart(2, '0');
+
+    /* --- TEMPLATE BUILDER --- */
+    function uniqueCats(items){
+      const set = new Set(items.map(x => x.c));
+      return ["All", ...Array.from(set)];
+    }
+
+    function buildSlide(d, index) {
+      let contentBlock = '';
+      if (d.type === 'intro') {
+        contentBlock = `<p class="desc">${d.d}</p>`;
+      }
+      else if (d.type === 'simple') {
+        contentBlock = `<p class="desc">${d.d}</p>
+          <div class="scroll-list">
+            ${d.items.map(i => `<div class="simple-item"><p>${i}</p></div>`).join('')}
+          </div>`;
+      }
+      else if (d.type === 'grid') {
+        contentBlock = `<p class="desc">${d.d}</p>
+          <div class="grid-container">
+            ${d.items.map(i => `<div class="grid-item"><strong>${i.h}</strong><span>${i.p}</span></div>`).join('')}
+          </div>`;
+      }
+      else if (d.type === 'projects') {
+        const cats = uniqueCats(d.items);
+        const options = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+        contentBlock = `<p class="desc">${d.d}</p>
+          <div class="filter-bar">
+            <div class="filter-title">Showing <b id="projCount-${index}">${d.items.length}</b> projects</div>
+            <div class="filter-wrap">
+              <select class="filter-select" data-slide="${index}" id="projFilter-${index}">
+                ${options}
+              </select>
+            </div>
+          </div>
+          <div class="scroll-list" id="projList-${index}">
+            ${d.items.map(i => `
+              <a href="${i.u}" class="list-row" data-cat="${i.c}">
+                <span>${i.n}</span>
+                <span class="row-cat">${i.c}</span>
+              </a>
+            `).join('')}
+          </div>`;
+      }
+      else if (d.type === 'clients') {
+        contentBlock = `<p class="desc">${d.d}</p>
+          <div class="client-grid-area">
+            ${d.items.map(i => `
+              <div class="client-item" title="${i.name}">
+                <img src="${i.logo}" alt="${i.name}" class="client-logo-img" loading="lazy">
+              </div>
+            `).join('')}
+          </div>`;
+      }
+
+      return `
+        <div class="slide-wrapper ${index === 0 ? 'active' : ''}" id="slide-${index}" style="display:${index === 0 ? 'grid' : 'none'}">
+          <svg class="lines-svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+            <rect class="draw-path" x="8" y="8" width="984" height="584" rx="6" ry="6"/>
+          </svg>
+          <div class="img-box">
+            <img src="${d.img}" class="slide-img" alt="${d.l || 'Slide image'}" loading="lazy" decoding="async">
+          </div>
+          <div class="text-box">
+            <div class="anim-wrap"><span class="label">${d.l}</span></div>
+            <div class="anim-wrap"><h1 class="title">${d.t}</h1></div>
+            ${contentBlock}
+          </div>
+        </div>`;
+    }
+
+    stage.innerHTML = allSlides.map(buildSlide).join('');
+    const slides = document.querySelectorAll('.slide-wrapper');
+
+    /* --- CURSOR LOGIC --- */
+    const cursorDot = document.createElement('div'); cursorDot.className = 'cursor-dot';
+    const cursorCircle = document.createElement('div'); cursorCircle.className = 'cursor-circle';
+    document.body.append(cursorDot, cursorCircle);
+
+    let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+    function animateCursor() {
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+      // Smooth trail
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+      cursorCircle.style.left = cursorX + 'px';
+      cursorCircle.style.top = cursorY + 'px';
+      
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Hover triggers
+    const hoverables = document.querySelectorAll('button, .list-row, .grid-item, select, .client-item');
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+
+    /* --- ANIMATION HELPERS --- */
+    function pad2(n){ return String(n).padStart(2,'0'); }
+    
+    function triggerCounters(slideElement) {
+      const counters = slideElement.querySelectorAll('.counter');
+      counters.forEach(c => {
+        const target = +c.getAttribute('data-target');
+        let count = 0;
+        const inc = target / 40; 
+        const timer = setInterval(() => {
+          count += inc;
+          if (count >= target) {
+            count = target;
+            clearInterval(timer);
+          }
+          c.innerText = Math.floor(count);
+        }, 20);
+      });
+    }
+
+    function updateUI() {
+      currEl.innerText = pad2(currentIdx + 1);
+      progEl.style.width = (((currentIdx + 1) / allSlides.length) * 100) + '%';
+      
+      // Trigger counter if present in active slide
+      const activeS = slides[currentIdx];
+      setTimeout(() => triggerCounters(activeS), 600);
+    }
+
+    function applyProjectFilter(slideIndex, value){
+      const list = document.getElementById(`projList-${slideIndex}`);
+      const countEl = document.getElementById(`projCount-${slideIndex}`);
+      if(!list || !countEl) return;
+      const rows = Array.from(list.querySelectorAll('.list-row'));
+      let visible = 0;
+      rows.forEach(r => {
+        const cat = r.getAttribute('data-cat');
+        const show = (value === 'All' || value === cat);
+        r.style.display = show ? 'flex' : 'none';
+        if(show) visible++;
+      });
+      countEl.textContent = visible;
+    }
+
+    // Init Filters
+    allSlides.forEach((s, idx) => {
+      if(s.type === 'projects'){
+        const sel = document.getElementById(`projFilter-${idx}`);
+        if(sel){
+          sel.addEventListener('change', () => applyProjectFilter(idx, sel.value));
+          applyProjectFilter(idx, 'All');
+        }
+      }
+    });
+
+    /* --- NAVIGATION --- */
+    function go(dir) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const oldSlide = slides[currentIdx];
+      oldSlide.classList.remove('active');
+
+      setTimeout(() => {
+        oldSlide.style.display = 'none';
+        currentIdx += dir;
+        if (currentIdx >= allSlides.length) currentIdx = 0;
+        if (currentIdx < 0) currentIdx = allSlides.length - 1;
+
+        const newSlide = slides[currentIdx];
+        newSlide.style.display = 'grid';
+        void newSlide.offsetWidth; // Force Reflow
+        newSlide.classList.add('active');
+
+        // Reset scale cleanly
+        const newImg = newSlide.querySelector('.img-box');
+        newImg.style.transform = 'scale(0.95)';
+
+        updateUI();
+        setTimeout(() => { isAnimating = false; }, 780);
+      }, 520);
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => go(1));
+    document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight') go(1);
+      if(e.key === 'ArrowLeft') go(-1);
+    });
+
+    // Touch Swipe
+    let touchX = 0, touchY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    }, {passive:true});
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      if(Math.abs(dy) > Math.abs(dx)) return; // Scroll vertical logic
+      if(dx < -40) go(1);
+      if(dx > 40) go(-1);
+    }, {passive:true});
+
+    updateUI();
+  </script>
+</body>
+</html>

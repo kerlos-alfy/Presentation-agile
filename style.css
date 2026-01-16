@@ -1,0 +1,305 @@
+/* ================= VARIABLES & RESET ================= */
+:root {
+  --bg: #050505;
+  --gold: #d4af37;
+  --gold-dim: rgba(212, 175, 55, 0.2);
+  --text: #f0f0f0;
+  --text-muted: #a0a0a0;
+  --glass: rgba(15, 15, 15, 0.85);
+  
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow: hidden; /* هننقل السكرول للـ main عشان الـ snap يشتغل صح */
+}
+
+/* ================= SCROLL SNAP (MAGIC) ================= */
+/* ده اللي بيخلي الموقع يقلب سلايدر بالسكرول الطبيعي */
+main#smooth-wrapper {
+  height: 100vh;
+  width: 100vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory; /* السر هنا */
+  scroll-behavior: smooth;
+}
+
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 55% 45%; /* تقسيم الشاشة للكمبيوتر */
+  scroll-snap-align: start; /* يوقف السكرول عند بداية العنصر */
+  overflow: hidden;
+}
+
+/* ================= UI ELEMENTS ================= */
+/* Header */
+header {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  padding: 30px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none; /* عشان السكرول يشتغل تحته */
+}
+.brand {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+.brand span { color: var(--gold); }
+
+.menu-btn {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 10px 20px;
+  border-radius: 30px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.menu-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+/* Custom Scrollbar */
+main::-webkit-scrollbar { width: 6px; }
+main::-webkit-scrollbar-track { background: #000; }
+main::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* ================= SLIDE CONTENT ================= */
+.img-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7) contrast(1.1);
+  transition: transform 1.5s ease-out; /* للأنيميشن البسيط */
+}
+
+.text-box {
+  position: relative;
+  z-index: 2;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 2px solid var(--gold);
+  box-shadow: -20px 0 50px rgba(0,0,0,0.5);
+}
+
+.label {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 5vw, 4.5rem); /* حجم خط متجاوب */
+  line-height: 1.1;
+  margin-bottom: 2rem;
+}
+
+.title i {
+  font-weight: 400;
+  color: rgba(255,255,255,0.7);
+}
+
+.desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+
+/* Lists & Grids */
+.simple-list li {
+  list-style: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-muted);
+}
+.simple-list li:before {
+  content: "•"; color: var(--gold); margin-right: 10px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.grid-item {
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+.grid-item:hover {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+.grid-item strong { display: block; color: #fff; font-size: 0.9rem; }
+.grid-item span { font-size: 0.8rem; color: #aaa; }
+
+.scroll-list {
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.list-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s;
+}
+.list-row:hover {
+  padding-left: 10px;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ================= CURSOR (Safe Mode) ================= */
+/* الديفولت: الماوس العادي ظاهر */
+body { cursor: default; }
+.cursor-dot, .cursor-circle { display: none; pointer-events: none; position: fixed; transform: translate(-50%, -50%); z-index: 9999; }
+
+/* لو الجهاز فيه ماوس دقيق (كمبيوتر)، نخفي الماوس ونظهر الكاستم */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+  .cursor-dot {
+    display: block;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .cursor-circle {
+    display: block;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transition: width 0.2s, height 0.2s;
+  }
+  /* Hover Effect */
+  body.hovering .cursor-circle {
+    width: 60px; height: 60px;
+    border-color: var(--gold);
+    background: var(--gold-dim);
+  }
+}
+
+/* ================= LOADER ================= */
+#loader {
+  position: fixed; inset: 0;
+  background: #000;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+.loader-content { text-align: center; }
+.brand-load {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.progress-bar {
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+#bar {
+  position: absolute; left: 0; top: 0;
+  height: 100%; width: 0%;
+  background: var(--gold);
+  transition: width 0.2s;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .slide {
+    grid-template-columns: 1fr; /* عمود واحد */
+    grid-template-rows: 40vh auto; /* الصورة فوق والنص تحت */
+    height: auto; /* نسمح للطول يزيد لو النص كتير */
+    min-height: 100vh;
+  }
+  
+  .text-box {
+    padding: 40px 25px;
+    border-left: none;
+    border-top: 2px solid var(--gold); /* البوردر يبقى فوق بدل الجنب */
+    background: #050505; /* نلغي الزجاج عشان الأداء في الموبايل */
+  }
+  
+  /* نلغي الـ Snap في الموبايل لو حابب السكرول يبقى حر تماماً */
+  /* أو نسيبه عشان يدي إحساس التطبيق */
+  .title { font-size: 2.5rem; }
+  header { padding: 20px; }
+}
+
+/* ================= ANIMATION TRIGGERS ================= */
+/* الحالة الابتدائية: العناصر مخفية ونازلة لتحت شوية */
+.slide .text-box > *, 
+.slide .img-box img {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.slide .img-box img {
+  transform: scale(1.1); /* الصورة تبدأ مكبرة شوية */
+}
+
+/* الحالة النشطة: لما الجافاسكريبت يضيف كلاس in-view */
+.slide.in-view .text-box > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.slide.in-view .img-box img {
+  opacity: 1;
+  transform: scale(1); /* ترجع لحجمها الطبيعي */
+}
+
+/* Stagger Delay: تأخير زمني عشان العناصر تظهر ورا بعض */
+.slide.in-view .text-box > *:nth-child(1) { transition-delay: 0.2s; } /* Label */
+.slide.in-view .text-box > *:nth-child(2) { transition-delay: 0.3s; } /* Title */
+.slide.in-view .text-box > *:nth-child(3) { transition-delay: 0.4s; } /* Desc */
+.slide.in-view .text-box > *:nth-child(4) { transition-delay: 0.5s; } /* Content */

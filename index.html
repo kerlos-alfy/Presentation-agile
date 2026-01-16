@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agile Prime | Ultra Premium Profile</title>
+
+  <!-- ORIGINAL FONTS (as you had) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#020202;
+      --gold:#d4af37;
+      --gold2:#ffd700;
+      --gold3:#f5d47c;
+      --gold-dark:#9a7b2a;
+      --text:#fff;
+      --glass:rgba(5,5,5,0.92);
+      --glass-border:rgba(212,175,55,0.12);
+      --ease-expo:cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-snap:cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      --gold-glow: drop-shadow(0 0 12px rgba(212,175,55,0.8));
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html,body{
+      height:100%;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Manrope', sans-serif;
+      overflow:hidden;
+    }
+
+    /* iOS/Safari smooth inner scroll */
+    .scroll-list, .client-grid, .text-box{
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* ===== CINEMATIC BACKDROP ===== */
+    .aurora{
+      position:fixed; inset:0; pointer-events:none; z-index:1;
+      background:
+        radial-gradient(ellipse 150% 80% at 20% 120%, rgba(212,175,55,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 60% at 80% -20%, rgba(255,215,0,0.05) 0%, transparent 40%);
+      animation: auroraShift 20s ease-in-out infinite alternate;
+    }
+    @keyframes auroraShift{
+      0%{ opacity:.6; transform:scale(1) translateY(0); }
+      100%{ opacity:1; transform:scale(1.1) translateY(-30px); }
+    }
+
+    .grid-overlay{
+      position:fixed; inset:0; pointer-events:none; z-index:2;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.02) 1px, transparent 1px);
+      background-size:80px 80px;
+      opacity:.45;
+      animation:gridPulse 10s ease-in-out infinite;
+    }
+    @keyframes gridPulse{ 0%,100%{opacity:.25} 50%{opacity:.6} }
+
+    .noise{
+      position:fixed; inset:0; pointer-events:none; z-index:90; opacity:.025;
+      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .vignette{
+      position:fixed; inset:0; pointer-events:none; z-index:80;
+      background: radial-gradient(ellipse 70% 55% at 50% 50%, transparent 20%, rgba(0,0,0,0.92));
+    }
+
+    /* ===== LOADER ===== */
+    #loader{
+      position:fixed; inset:0; background:#000; z-index:99999;
+      display:flex; align-items:center; justify-content:center; flex-direction:column;
+      transition: opacity 1.2s var(--ease-expo), visibility 1.2s;
+    }
+    #loader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+    .loader-logo{
+      font-family:'Cormorant Garamond', serif;
+      font-size:3rem; letter-spacing:8px; margin-bottom:40px;
+      text-transform:uppercase;
+    }
+    .loader-logo span{ color:var(--gold); filter:var(--gold-glow); }
+    .loader-ring-container{ position:relative; width:120px; height:120px; }
+    .loader-ring{ position:absolute; inset:0; border-radius:50%; border:2px solid transparent; }
+    .loader-ring:nth-child(1){ border-top-color:var(--gold); animation:spin 1.5s linear infinite; }
+    .loader-ring:nth-child(2){ inset:10px; border-right-color:rgba(212,175,55,0.5); animation:spin 2s linear infinite reverse; }
+    .loader-ring:nth-child(3){ inset:20px; border-bottom-color:rgba(212,175,55,0.3); animation:spin 2.5s linear infinite; }
+    @keyframes spin{ to{ transform:rotate(360deg);} }
+    .loader-center{
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%);
+      font-family:'Playfair Display', serif;
+      color:var(--gold);
+    }
+    .loader-bar-container{ margin-top:35px; width:280px; }
+    .loader-bar-bg{ height:2px; background:rgba(255,255,255,.08); border-radius:10px; overflow:hidden; }
+    .loader-bar{
+      height:100%; width:0%;
+      background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold2));
+      transition:width .5s var(--ease-expo);
+      box-shadow:0 0 30px var(--gold);
+    }
+    .loader-text{
+      margin-top:18px;
+      font-size:11px;
+      letter-spacing:6px;
+      color:rgba(255,255,255,0.4);
+      text-transform:uppercase;
+    }
+
+    /* ===== HEADER ===== */
+    header{
+      height:90px; padding:0 60px;
+      display:flex; align-items:center; justify-content:space-between;
+      position:relative; z-index:50;
+      background:linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+    }
+    .brand{
+      font-family:'Cormorant Garamond', serif;
+      font-size:2rem; letter-spacing:4px; text-transform:uppercase;
+    }
+    .brand span{ color:var(--gold); filter:var(--gold-glow); }
+    .page-indicator{
+      font-size:.8rem; letter-spacing:.4em;
+      color:rgba(255,255,255,.35);
+      display:flex; align-items:center; gap:10px;
+    }
+    .page-indicator b{
+      color:var(--gold); font-size:1.6rem;
+      font-weight:400; font-family:'Playfair Display', serif;
+      filter:var(--gold-glow);
+    }
+
+    /* ===== STAGE / SLIDE WRAPPER ===== */
+    .stage{
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      z-index:20;
+      perspective:2000px;
+    }
+    .slide-wrapper{
+      width:min(1350px, 90vw);
+      height:min(750px, 80vh);
+      border-radius:22px;
+      overflow:hidden;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.07);
+      box-shadow:0 40px 90px rgba(0,0,0,0.65);
+      display:grid;
+      grid-template-columns:55% 45%;
+
+      position:absolute;
+      top:50%; left:50%;
+      transform:translate(-50%,-50%) scale(.92) rotateY(5deg);
+      opacity:0;
+      pointer-events:none;
+      transition: all .9s var(--ease-expo);
+      will-change:transform, opacity;
+    }
+    .slide-wrapper.active{
+      opacity:1;
+      pointer-events:all;
+      transform:translate(-50%,-50%) scale(1) rotateY(0);
+    }
+
+    /* ===== IMAGE BOX ===== */
+    .img-box{
+      position:relative; width:100%; height:100%;
+      overflow:hidden;
+      box-shadow:0 60px 120px rgba(0,0,0,0.8), inset 0 0 100px rgba(0,0,0,0.25);
+      transform-style:preserve-3d;
+    }
+    .img-box::before{
+      content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+      background: linear-gradient(135deg, rgba(212,175,55,0.15) 0%, transparent 40%, transparent 65%, rgba(0,0,0,0.35) 100%);
+    }
+    .slide-img{
+      width:100%; height:100%; object-fit:cover;
+      filter: brightness(0.7) contrast(1.15) saturate(1.15);
+      transition: transform 2s var(--ease-expo), filter .6s;
+    }
+    .slide-wrapper:hover .slide-img{
+      filter: brightness(0.85) contrast(1.2) saturate(1.25);
+      transform: scale(1.04);
+    }
+
+    /* ===== TEXT BOX ===== */
+    .text-box{
+      position:relative;
+      margin-left:-120px;
+      padding:55px 60px;
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-left:5px solid var(--gold);
+      border-radius:0 16px 16px 0;
+      box-shadow:0 40px 100px rgba(0,0,0,0.7);
+      display:flex; flex-direction:column;
+      justify-content:center;
+
+      /* text polish */
+      gap:14px;
+      max-height: 85vh;
+      overflow: hidden;
+    }
+
+    /* ===== TYPO ===== */
+    .label{
+      color:var(--gold);
+      font-size:.65rem;
+      letter-spacing:.5em;
+      text-transform:uppercase;
+      margin-bottom:4px;
+      filter:var(--gold-glow);
+      font-weight:600;
+    }
+    .title{
+      font-family:'Cormorant Garamond', serif;
+      font-size:3.3rem;
+      line-height:1.06;
+      margin-bottom:0;
+      letter-spacing:-0.6px;
+      font-weight:600;
+
+      background: linear-gradient(to right, #ffffff 20%, var(--gold3) 50%, #ffffff 80%);
+      background-size:200% auto;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation: shine 5s linear infinite;
+    }
+    @keyframes shine{ to{ background-position:200% center; } }
+
+    /* NEW: title accent line */
+    .title-accent{
+      width:58px;
+      height:3px;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--gold), rgba(255,255,255,0.08));
+      box-shadow:0 0 20px rgba(212,175,55,0.25);
+      margin-top:-6px;
+    }
+
+    /* NEW: paragraph-based description */
+    .desc{
+      font-size:1rem;
+      line-height:1.9;
+      color:rgba(255,255,255,.78);
+      font-weight:400;
+      letter-spacing:.015em;
+    }
+    .desc p{ margin:0 0 12px 0; }
+    .desc p:last-child{ margin-bottom:0; }
+    .desc b{ color:var(--gold); font-weight:700; }
+
+    .desc-divider{
+      height:1px;
+      background:linear-gradient(90deg, rgba(212,175,55,0.25), rgba(255,255,255,0.06), transparent);
+      margin-top:-4px;
+    }
+
+    /* ===== SCROLL LIST ===== */
+    .scroll-list{
+      margin-top:6px;
+      max-height: 42vh;
+      overflow-y: auto;
+      padding-right: 12px;
+    }
+
+    /* Custom Scrollbar */
+    .scroll-list::-webkit-scrollbar,
+    .client-grid::-webkit-scrollbar { width:4px; background:rgba(255,255,255,0.03); }
+    .scroll-list::-webkit-scrollbar-thumb,
+    .client-grid::-webkit-scrollbar-thumb { background:var(--gold); border-radius:10px; }
+
+    /* ===== PREMIUM BULLET CARDS (for normal slides) ===== */
+    .bullet-row{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      padding:14px 14px;
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:14px;
+      margin-bottom:10px;
+      color:rgba(255,255,255,0.82);
+      transition:.35s var(--ease-expo);
+      line-height:1.6;
+    }
+    .bullet-row:hover{
+      color:var(--gold);
+      background:rgba(212,175,55,0.06);
+      border-color:rgba(212,175,55,0.25);
+      transform:translateY(-2px);
+    }
+    .bullet-row::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 18px rgba(212,175,55,0.45);
+      display:inline-block;
+      margin-top:6px;
+      flex-shrink:0;
+    }
+
+    /* ===== GRID ===== */
+    .grid-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:10px;
+    }
+    .grid-item{
+      background:rgba(255,255,255,0.015);
+      padding:18px 18px;
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:12px;
+      transition:.4s var(--ease-expo);
+    }
+    .grid-item:hover{
+      background:rgba(212,175,55,0.06);
+      border-color:rgba(212,175,55,0.3);
+      transform:translateY(-6px);
+      box-shadow:0 25px 60px rgba(212,175,55,0.12);
+    }
+    .grid-item strong{ display:block; font-size:1.05rem; margin-bottom:6px; }
+    .grid-item span{ font-size:.82rem; color:rgba(255,255,255,.5); line-height:1.4; }
+
+    /* ===== CLIENT GRID ===== */
+    .client-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+      margin-top:10px;
+      max-height:40vh;
+      overflow-y:auto;
+      padding-right:8px;
+    }
+    .client-box{
+      background:rgba(255,255,255,0.02);
+      height:78px;
+      display:flex; align-items:center; justify-content:center;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:.45s var(--ease-expo);
+      overflow:hidden;
+      padding: 10px;
+      position:relative;
+    }
+    .client-box:hover{
+      background:rgba(212,175,55,0.08);
+      border-color:rgba(212,175,55,0.35);
+      transform:translateY(-6px) scale(1.03);
+      box-shadow:0 20px 50px rgba(212,175,55,0.18);
+    }
+    .client-box img{
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+      
+      transition:.4s var(--ease-expo);
+    }
+    .client-box:hover img{
+      opacity:1;
+      filter: brightness(0) invert(1) sepia(1) saturate(6) hue-rotate(5deg);
+      transform:scale(1.05);
+    }
+    .logo-fallback{
+      display:none;
+      font-size:10px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.72);
+      text-align:center;
+      padding:0 10px;
+      line-height:1.25;
+    }
+    .client-box.fallback img{ display:none; }
+    .client-box.fallback .logo-fallback{ display:block; }
+
+    /* ===== PROJECTS (keep layout clean) ===== */
+    .project-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      width:100%;
+      padding:14px 14px;
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:14px;
+      margin-bottom:10px;
+      transition:.35s var(--ease-expo);
+    }
+    .project-row:hover{
+      background:rgba(212,175,55,0.06);
+      border-color:rgba(212,175,55,0.25);
+      transform:translateY(-2px);
+    }
+    .proj-info{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+    .proj-name{
+      font-size:0.96rem;
+      color:rgba(255,255,255,0.92);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:100%;
+      font-weight:700;
+      letter-spacing:.01em;
+    }
+    .proj-progress{
+      width:110px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-shrink:0;
+    }
+    .prog-track-sm{
+      flex:1;
+      height:4px;
+      background:rgba(255,255,255,0.1);
+      border-radius:10px;
+      overflow:hidden;
+    }
+    .prog-fill-sm{
+      height:100%;
+      background:linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold2));
+      box-shadow:0 0 10px rgba(212,175,55,0.55);
+      border-radius:10px;
+      transition: width 1s var(--ease-expo);
+    }
+    .prog-val{
+      min-width:32px;
+      text-align:right;
+      font-size:0.72rem;
+      color:var(--gold);
+      filter:var(--gold-glow);
+      font-weight:700;
+    }
+
+    /* ===== NAV ===== */
+    .nav-area{
+      position:fixed;
+      bottom:0; left:0;
+      width:100%;
+      height:105px;
+      padding:0 60px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      z-index:60;
+      background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      gap:16px;
+      padding-bottom: var(--safe-bottom);
+    }
+    .progress-track{
+      flex:1;
+      height:2px;
+      background:rgba(255,255,255,0.08);
+      border-radius:10px;
+      position:relative;
+      cursor:pointer;
+      margin-right:30px;
+    }
+    .progress-fill{
+      position:absolute; left:0; top:-1px;
+      height:4px;
+      width:0%;
+      background:linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold2));
+      border-radius:10px;
+      transition:width .9s var(--ease-expo);
+      box-shadow:0 0 20px var(--gold);
+    }
+    .nav-btn{
+      width:58px; height:58px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(0,0,0,0.45);
+      color:rgba(255,255,255,0.75);
+      font-size:1.25rem;
+      display:grid; place-items:center;
+      cursor:pointer;
+      transition:.45s var(--ease-expo);
+    }
+    .nav-btn:hover{
+      background:var(--gold);
+      border-color:var(--gold);
+      color:#000;
+      transform:scale(1.08);
+      box-shadow:0 0 40px rgba(212,175,55,0.4);
+    }
+
+    /* ===== DOTS ===== */
+    .dots{
+      position:fixed;
+      right:18px;
+      top:50%;
+      transform:translateY(-50%);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:70;
+    }
+    .dot{
+      width:12px; height:12px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.25);
+      background:transparent;
+      cursor:pointer;
+      transition:.35s var(--ease-expo);
+    }
+    .dot.active{
+      background:var(--gold);
+      border-color:var(--gold);
+      box-shadow:0 0 20px rgba(212,175,55,0.55);
+      transform:scale(1.15);
+    }
+
+    /* ===== JUMP MENU ===== */
+    .jump{
+      position:fixed;
+      left:18px;
+      bottom:118px;
+      z-index:80;
+    }
+    .jump-btn{
+      background:rgba(10,10,10,0.8);
+      border:1px solid rgba(255,255,255,0.1);
+      color:rgba(255,255,255,0.75);
+      padding:12px 18px;
+      border-radius:50px;
+      font-size:11px;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:.35s var(--ease-expo);
+    }
+    .jump-btn:hover{
+      border-color:var(--gold);
+      color:var(--gold);
+      box-shadow:0 0 30px rgba(212,175,55,0.16);
+    }
+    .jump-menu{
+      margin-top:10px;
+      display:none;
+      min-width:240px;
+      background:rgba(10,10,10,0.95);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 30px 60px rgba(0,0,0,0.5);
+    }
+    .jump.open .jump-menu{ display:block; }
+    .jump-item{
+      padding:13px 16px;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+      color:rgba(255,255,255,0.75);
+      font-size:12px;
+      cursor:pointer;
+      transition:.3s var(--ease-expo);
+    }
+    .jump-item:hover{
+      color:var(--gold);
+      background:rgba(212,175,55,0.08);
+      padding-left:22px;
+    }
+    .jump-item:last-child{ border-bottom:none; }
+
+    /* ===== FULLSCREEN BTN ===== */
+    .fs-btn{
+      position:fixed;
+      left:185px;
+      bottom:118px;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.1);
+      background:rgba(10,10,10,0.7);
+      color:rgba(255,255,255,0.65);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      z-index:80;
+      transition:.45s var(--ease-expo);
+    }
+    .fs-btn:hover{
+      border-color:var(--gold);
+      color:var(--gold);
+      background:rgba(212,175,55,0.08);
+      box-shadow:0 0 35px rgba(212,175,55,0.2);
+      transform:scale(1.1);
+    }
+    .fs-btn svg{ width:20px; height:20px; }
+
+    /* ===== ANIM STYLES (UNCHANGED) ===== */
+    [data-anim="hero"] .img-box{ opacity:0; transform:scale(.88) translateY(40px); transition:1.8s var(--ease-expo); }
+    [data-anim="hero"] .text-box{ opacity:0; transform:translateY(55px); transition:1.2s var(--ease-expo) .25s; }
+    .active[data-anim="hero"] .img-box{ opacity:1; transform:scale(1) translateY(0); }
+    .active[data-anim="hero"] .text-box{ opacity:1; transform:translateY(0); }
+
+    [data-anim="slice"] .img-box{ clip-path:polygon(0 50%,100% 50%,100% 50%,0 50%); transition:1.35s cubic-bezier(0.77,0,0.175,1); }
+    [data-anim="slice"] .text-box{ clip-path:polygon(0 0,0 0,0 100%,0 100%); transition:1.2s cubic-bezier(0.77,0,0.175,1) .35s; }
+    .active[data-anim="slice"] .img-box{ clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+    .active[data-anim="slice"] .text-box{ clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+
+    [data-anim="zoom"] .img-box{ opacity:0; transform:scale(1.15); transition:1.8s var(--ease-expo); }
+    [data-anim="zoom"] .text-box{ opacity:0; filter:blur(12px); transition:1.2s var(--ease-expo) .25s; }
+    .active[data-anim="zoom"] .img-box{ opacity:1; transform:scale(1); }
+    .active[data-anim="zoom"] .text-box{ opacity:1; filter:blur(0); }
+
+    [data-anim="skew"] .img-box{ opacity:0; transform:skewX(12deg) translateX(-120px); transition:1.2s var(--ease-snap); }
+    [data-anim="skew"] .text-box{ opacity:0; transform:skewX(-12deg) translateX(120px); transition:1.2s var(--ease-snap) .2s; }
+    .active[data-anim="skew"] .img-box{ opacity:1; transform:skewX(0) translateX(0); }
+    .active[data-anim="skew"] .text-box{ opacity:1; transform:skewX(0) translateX(0); }
+
+    [data-anim="wave"] .img-box{ opacity:0; transform:translateY(70px) scaleY(.88); transition:1.5s var(--ease-expo); }
+    [data-anim="wave"] .text-box{ opacity:0; transform:translateY(45px); transition:1.2s var(--ease-expo) .2s; }
+    .active[data-anim="wave"] .img-box{ opacity:1; transform:translateY(0) scaleY(1); }
+    .active[data-anim="wave"] .text-box{ opacity:1; transform:translateY(0); }
+
+    [data-anim="stagger"] .img-box{ opacity:0; transform:scale(0.95); transition:1.5s var(--ease-expo); }
+    [data-anim="stagger"] .text-box{ opacity:0; transform:translateX(50px); transition:1.2s var(--ease-expo) .2s; }
+    .active[data-anim="stagger"] .img-box{ opacity:1; transform:scale(1); }
+    .active[data-anim="stagger"] .text-box{ opacity:1; transform:translateX(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px){
+      header{ padding:0 22px; height:78px; }
+      .brand{ font-size:1.4rem; letter-spacing:2px; }
+      .nav-area{ padding:0 22px; height:88px; }
+      .slide-wrapper{
+        width:94vw;
+        height:82vh;
+        grid-template-columns:1fr;
+        grid-template-rows:38% 62%;
+      }
+      .text-box{
+        margin-left:0;
+        margin-top:-35px;
+        padding:26px 22px;
+        border-radius:18px;
+        border-left:none;
+        border-top:3px solid var(--gold);
+        justify-content:flex-start;
+        max-height: 55vh;
+        overflow-y: auto;
+      }
+      .title{ font-size:2rem; }
+      .desc{ line-height:1.75; }
+      .grid-container{ grid-template-columns:1fr; }
+      .client-grid{ grid-template-columns:repeat(3,1fr); gap:8px; max-height:none; overflow:visible; }
+      .client-box{ height:60px; }
+      .proj-progress{ width:90px; }
+      .jump{ bottom:98px; }
+      .fs-btn{ left:165px; bottom:98px; width:44px; height:44px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loader">
+    <div class="loader-logo">AGILE <span>PRIME</span></div>
+    <div class="loader-ring-container">
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-center" id="loaderPercent">0%</div>
+    </div>
+    <div class="loader-bar-container">
+      <div class="loader-bar-bg">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+    </div>
+    <div class="loader-text">Loading Experience</div>
+  </div>
+
+  <div class="aurora"></div>
+  <div class="grid-overlay"></div>
+  <div class="noise"></div>
+  <div class="vignette"></div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="jump" id="jump">
+    <button class="jump-btn" id="jumpBtn">Sections ▾</button>
+    <div class="jump-menu" id="jumpMenu"></div>
+  </div>
+
+  <button class="fs-btn" id="fsBtn" aria-label="Toggle Fullscreen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 15v6h-6"/><path d="M3 9V3h6"/>
+    </svg>
+  </button>
+
+  <header>
+    <div class="brand">AGILE <span>PRIME</span></div>
+    <div class="page-indicator"><b id="curr">01</b> / <span id="total">00</span></div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <div class="nav-area">
+    <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+    <button class="nav-btn" id="prevBtn" aria-label="Previous">←</button>
+    <button class="nav-btn" id="nextBtn" aria-label="Next">→</button>
+  </div>
+
+  <script>
+    const allSlides = [
+      {
+        animStyle: "hero",
+        type: "intro",
+        l: "Slide 01",
+        t: "Who We <br><i>Are</i>",
+        d: "Agile Prime General Contracting<br><br>Agile Prime is a main contracting company built from experience — not assembled overnight.<br><br>We operate as a unified contracting umbrella formed from specialized execution companies that have delivered real projects, on real sites, for years.<br><br><b>Built by engineers. Powered by our workforce.</b>",
+        img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=80"
+      },
+      {
+        animStyle: "slice",
+        type: "simple",
+        l: "Slide 02",
+        t: "Built as <br><i>a System</i>",
+        d: "<b>A Contractor Shaped by Execution</b><br><br>Agile Prime represents the evolution of multiple specialized companies that operated independently in the market before being unified under one main contracting structure.<br><br>This system-based foundation allows us to execute projects with the mindset of builders — not coordinators — ensuring clarity, control, and accountability.",
+        items: [
+          "System-based foundation (not assembled overnight)",
+          "Execution mindset: builders, not coordinators",
+          "Clarity, control, and accountability"
+        ],
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80"
+      },
+      {
+        animStyle: "wave",
+        type: "grid",
+        l: "Slide 03",
+        t: "Group <br><i>Foundation</i>",
+        d: "<b>Specialization Before Consolidation</b><br><br>Our strength is rooted in specialized execution entities that built experience before integration.<br><br>Each entity contributes depth of experience within one integrated contracting system.",
+        items: [
+       
+          { h: "Rwad Al Mustaqbal", p: "Civil & structural works" },
+          { h: "Deft Experts", p: "Fit-out & acoustic execution" },
+            { h: "MTG Trading", p: "Materials and specialized supply" },
+          { h: "Ro Light", p: "Lighting and electrical solutions" },
+             { h: "Makany", p: "MEP execution" },
+          { h: "Agile Holding", p: "Regional expansion into Saudi Arabia" }
+        ],
+        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80"
+      },
+      {
+        animStyle: "skew",
+        type: "simple",
+        l: "Slide 04",
+        t: "Engineering <br><i>at the Core</i>",
+        d: "<b>Led by Engineers, Managed with Discipline</b><br><br>Agile Prime is managed and operated by engineers — site engineers and technical office teams who understand drawings, sequencing, and real execution challenges.<br><br>Decisions are technical.<br>Planning is structured.<br>Site control is continuous across all project phases.",
+        items: [
+          "Site engineers lead execution",
+          "Technical office controls drawings & sequencing",
+          "Continuous site control across phases"
+        ],
+        img: "https://images.unsplash.com/photo-1603891345603-7163d3ee559e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+      {
+        animStyle: "stagger",
+        type: "simple",
+        l: "Slide 05",
+        t: "Integrated <br><i>Execution Model</i>",
+        d: "<b>One Group. One System. One Accountability.</b><br><br>All projects are delivered through a single, integrated execution system.<br><br>Civil, MEP, fit-out, and supply scopes are coordinated internally under one accountable structure.<br><br>This eliminates fragmentation and ensures full ownership from planning to handover.",
+        items: [
+          "Single integrated execution system",
+          "Internal coordination across all scopes",
+          "Ownership from planning to handover"
+        ],
+        img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=80"
+      },
+      {
+        animStyle: "zoom",
+        type: "simple",
+        l: "Slide 06",
+        t: "Workforce <br><i>Control</i>",
+        d: "<b>Execution Powered from Within</b><br><br>Our workforce operates under direct company sponsorship.<br><br>We do not rely on unstable subcontracting or fluctuating external labor.<br><br>This structure ensures consistency, reliability, and direct site control throughout all stages of execution.",
+        items: [
+          "Direct manpower under company sponsorship",
+          "No dependency on unstable subcontracting",
+          "Consistent output & direct site control"
+        ],
+        img: "https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?w=1400&q=80"
+      },
+      {
+        animStyle: "wave",
+        type: "simple",
+        l: "Slide 07",
+        t: "Time as an <br><i>Engineering Commitment</i>",
+        d: "<b>Delivery Is Planned, Not Assumed</b><br><br>Project timelines are treated as engineering commitments.<br><br>Through realistic planning, available manpower, and internal coordination, projects are delivered on time — and often ahead of schedule.<br><br><b>Time is not managed reactively; it is engineered.</b>",
+        items: [
+          "Realistic planning & sequencing",
+          "Manpower ready when needed",
+          "On-time delivery, often ahead of schedule"
+        ],
+        img: "https://images.unsplash.com/photo-1616198814651-e71f960c3180?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+      {
+        animStyle: "skew",
+        type: "simple",
+        l: "Slide 08",
+        t: "Quality & <br><i>Safety</i>",
+        d: "<b>Standards Applied on Site</b><br><br>Quality and safety are implemented as operational systems, not slogans:<br><br>• Structured QA/QC procedures<br>• Continuous site inspections<br>• Dedicated safety supervision<br><br>The objective is consistent quality and safe working environments without compromise.",
+        items: [
+          "QA/QC procedures applied on site",
+          "Continuous inspections",
+          "Dedicated safety supervision"
+        ],
+        img: "https://onindus.com/wp-content/uploads/2025/03/Untitled-2.png"
+      },
+      {
+        animStyle: "wave",
+        type: "simple",
+        l: "Slide 09",
+        t: "What We <br><i>Deliver</i>",
+        d: "<b>Integrated Main Contracting Capabilities</b><br><br>Agile Prime delivers fully integrated main contracting services including:",
+        items: [
+          "Civil & structural works",
+          "Mechanical, electrical, and plumbing systems",
+          "Interior fit-out and acoustic works",
+          "Specialized materials and procurement"
+        ],
+        img: "https://maniarabia.com/wp-content/uploads/2020/02/rrrrrrrrrrr.jpg"
+      },
+      {
+        animStyle: "zoom",
+        type: "clients",
+        l: "Slide 10",
+        t: "Business  <br><i>Partners </i>",
+        d: "We proudly collaborate with leading developers, operators, and institutions across the region.",
+        items: [
+          { name: "BINGHATTI", logo: "./assets/images/logo/binghati.png" },
+            { name: "IMTIAZ", logo: "./assets/images/logo/imtiaz.png" },
+             { name: "ETISALAT", logo: "./assets/images/logo/emaar.png" },
+             { name: "SOMABAY", logo: "./assets/images/logo/damac.png" },
+  { name: "EMAAR", logo: "./assets/images/logo/Adnan-Safarini.png" },
+      { name: "DAMAC", logo: "./assets/images/logo/airport.png" },
+      { name: "NAKHEEL", logo: "./assets/images/logo/nakhel.png" },  
+      { name: "AL FUTTAIM", logo: "./assets/images/logo/al-fatim.png" },
+      { name: "ORASCOM", logo: "./assets/images/logo/bw.png" }, 
+      { name: "HALLIBURTON", logo: "./assets/images/logo/ecc.jpg" },
+      { name: "IMTIAZ", logo: "./assets/images/logo/flora.webp" },
+      { name: "WAFI GROUP", logo: "./assets/images/logo/images Topaz Bloom 2x scale.png" },
+      { name: "SAUDI GERMAN HOSPITAL", logo: "./assets/images/logo/logo saudi.png" },
+      { name: "SEG CONTRACTING", logo: "./assets/images/logo/SEG.webp" },
+      { name: "UNEC", logo: "./assets/images/logo/nakhel.png" },
+      { name: "ACC", logo: "./assets/images/logo/orascom-seeklogo.png" },
+      { name: "ECC", logo: "./assets/images/logo/PALMLOGO.webp" },
+      
+      { name: "ECC", logo: "./assets/images/logo/somabay.png" },
+      { name: "ECC", logo: "./assets/images/logo/VICC-LogO.png" },
+      { name: "ECC", logo: "./assets/images/logo/unec.png" },
+      { name: "ECC", logo: "./assets/images/logo/et.png" },
+        ],
+        img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=80"
+      },
+
+      /* ✅ Projects without category */
+      {
+        animStyle: "skew",
+        type: "projects",
+        l: "Slide 11",
+        t: "Some of <br><i>Our Projects</i>",
+        d: "Comprehensive list of executed projects across UAE & Egypt.",
+        items: [
+           { n: "Binghatti Skyrise", p: 85 },
+          { n: "Binghatti Skyblade", p: 78 },
+            { n: "Palm Jebel Ali", p: 60 },
+          { n: "DAMAC Paramount Towers", p: 95 },
+          { n: "Address Sky View", p: 100 },
+          { n: "Address Residence Fountain Views", p: 92 },
+          { n: "Vertmont Tower – JVC", p: 70 },
+          { n: "Luxor Residence – JVC", p: 66 },
+          { n: "Beach Walk Residence", p: 58 },
+          { n: "Al Wathba Tower", p: 62 },
+          { n: "Rotana Hotel – Al Jaddaf", p: 88 },
+          { n: "Flora Hotel – Sheikh Zayed", p: 90 },
+          { n: "Intercity Hotel – Al Jaddaf", p: 84 },
+          { n: "Kempinski Soma Bay", p: 100 },
+          { n: "Saudi German Hospital", p: 82 },
+          { n: "CFC Mall – Cairo", p: 100 },
+          { n: "Dragon Mart Expansion", p: 76 },
+          { n: "Etisalat Data Center", p: 73 },
+          { n: "Halliburton Workshop", p: 80 },
+          { n: "Marassi – North Coast", p: 75 },
+          { n: "Al Raha Beach – Abu Dhabi", p: 68 },
+          { n: "Westwood Grande – JVC", p: 72 },
+          { n: "Pearl House 1 – JVC", p: 65 },
+          { n: "Town Square Lighting", p: 83 }
+        ],
+        img: "https://images.unsplash.com/photo-1541976590-713941681591?w=1400&q=80"
+      },
+
+      {
+        animStyle: "hero",
+        type: "simple",
+        l: "Slide 12",
+        t: "Agile <br><i>Prime</i>",
+        d: "A main contractor built as a system — guided by engineering, strengthened by integration, and focused on disciplined execution.<br><br><b>Built by engineers. Powered by our workforce.</b>",
+        items: [
+          "Built as a system",
+          "Guided by engineering discipline",
+          "Focused on controlled execution"
+        ],
+        img: "https://agileprime-gc.com/assets/images/project-hero.png"
+      }
+    ];
+
+    const stage = document.getElementById("stage");
+
+    function toParagraphs(html){
+      return String(html || "")
+        .split("<br><br>")
+        .map(p => `<p>${p}</p>`)
+        .join("");
+    }
+
+    function buildSlide(d, i){
+      let content = "";
+
+      if(d.type === "intro" || d.type === "simple"){
+        const list = d.items
+          ? `<div class="scroll-list">${d.items.map(x => `<div class="bullet-row">${x}</div>`).join("")}</div>`
+          : "";
+
+        content = `
+          <div class="desc">${toParagraphs(d.d)}</div>
+          <div class="desc-divider"></div>
+          ${list}
+        `;
+      }
+      else if(d.type === "grid"){
+        content = `
+          <div class="desc">${toParagraphs(d.d)}</div>
+          <div class="desc-divider"></div>
+          <div class="grid-container">
+            ${d.items.map(x => `<div class="grid-item"><strong>${x.h}</strong><span>${x.p}</span></div>`).join("")}
+          </div>
+        `;
+      }
+      else if(d.type === "clients"){
+        content = `
+          <div class="desc">${toParagraphs(d.d)}</div>
+          <div class="desc-divider"></div>
+          <div class="client-grid">
+            ${d.items.map(x => `
+              <div class="client-box" title="${x.name}">
+                <img src="${x.logo}" loading="lazy" alt="${x.name}">
+                <div class="logo-fallback">${x.name}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      else if(d.type === "projects"){
+        content = `
+          <div class="desc">${toParagraphs(d.d)}</div>
+          <div class="desc-divider"></div>
+          <div class="scroll-list">
+            ${d.items.map(x => `
+              <div class="project-row">
+                <div class="proj-info">
+                  <span class="proj-name">${x.n}</span>
+                </div>
+                <div class="proj-progress">
+                  <div class="prog-track-sm">
+                    <div class="prog-fill-sm" style="width:${x.p || 0}%"></div>
+                  </div>
+                  <span class="prog-val">${x.p || 0}%</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="slide-wrapper ${i===0 ? "active" : ""}" id="slide-${i}" data-anim="${d.animStyle}">
+          <div class="img-box">
+            <img src="${d.img}" class="slide-img" loading="lazy" alt="">
+          </div>
+          <div class="text-box">
+            <span class="label">${d.l}</span>
+            <h1 class="title">${d.t}</h1>
+            <div class="title-accent"></div>
+            ${content}
+          </div>
+        </div>
+      `;
+    }
+
+    stage.innerHTML = allSlides.map((s,i) => buildSlide(s,i)).join("");
+
+    /* Logo fallback */
+    function attachLogoFallbacks(){
+      document.querySelectorAll(".client-box img").forEach(img=>{
+        img.addEventListener("error", ()=>{
+          const box = img.closest(".client-box");
+          if(box) box.classList.add("fallback");
+        }, { once:true });
+      });
+    }
+    attachLogoFallbacks();
+
+    /* NAV */
+    let curr = 0;
+    const slides = document.querySelectorAll(".slide-wrapper");
+    const totalEl = document.getElementById("total");
+    const currEl = document.getElementById("curr");
+    const progEl = document.getElementById("prog");
+
+    totalEl.innerText = String(allSlides.length).padStart(2,"0");
+
+    function update(){
+      slides.forEach(s => s.classList.remove("active"));
+      slides[curr].classList.add("active");
+
+      currEl.innerText = String(curr+1).padStart(2,"0");
+      progEl.style.width = ((curr+1)/allSlides.length*100) + "%";
+
+      buildDots();
+    }
+
+    function go(dir){
+      curr += dir;
+      if(curr < 0) curr = allSlides.length - 1;
+      if(curr >= allSlides.length) curr = 0;
+      update();
+      tinyClick();
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", ()=>go(1));
+    document.getElementById("prevBtn").addEventListener("click", ()=>go(-1));
+
+    document.addEventListener("keydown", e=>{
+      if(e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") go(1);
+      if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+      if(e.key.toLowerCase() === "f") toggleFullscreen();
+    });
+
+    /* DOTS */
+    const dotsWrap = document.getElementById("dots");
+    function buildDots(){
+      dotsWrap.innerHTML = "";
+      for(let i=0;i<allSlides.length;i++){
+        const b = document.createElement("button");
+        b.className = "dot" + (i===curr ? " active" : "");
+        b.addEventListener("click", ()=>{
+          curr = i;
+          update();
+          tinyClick();
+        });
+        dotsWrap.appendChild(b);
+      }
+    }
+
+    /* JUMP MENU */
+    const jump = document.getElementById("jump");
+    const jumpBtn = document.getElementById("jumpBtn");
+    const jumpMenu = document.getElementById("jumpMenu");
+
+    const sections = [
+      { name: "Who We Are", index: 0 },
+      { name: "Built as a System", index: 1 },
+      { name: "Group Foundation", index: 2 },
+      { name: "Engineering at the Core", index: 3 },
+      { name: "Execution Model", index: 4 },
+      { name: "Workforce Control", index: 5 },
+      { name: "Time Commitment", index: 6 },
+      { name: "Quality & Safety", index: 7 },
+      { name: "What We Deliver", index: 8 },
+      { name: "Clients & Developers", index: 9 },
+      { name: "Project Portfolio", index: 10 },
+      { name: "Closing", index: 11 }
+    ];
+
+    function buildJumpMenu(){
+      jumpMenu.innerHTML = sections.map(s => `<div class="jump-item" data-index="${s.index}">${s.name}</div>`).join("");
+    }
+    buildJumpMenu();
+
+    jumpBtn.addEventListener("click", ()=> jump.classList.toggle("open"));
+
+    jumpMenu.addEventListener("click", (e)=>{
+      const item = e.target.closest(".jump-item");
+      if(!item) return;
+      curr = Number(item.dataset.index);
+      update();
+      jump.classList.remove("open");
+      tinyClick();
+    });
+
+    document.addEventListener("click", (e)=>{
+      if(!e.target.closest("#jump")) jump.classList.remove("open");
+    });
+
+    /* PROGRESS BAR CLICK */
+    const progTrack = document.querySelector(".progress-track");
+    progTrack.addEventListener("click", (e)=>{
+      const r = progTrack.getBoundingClientRect();
+      const p = (e.clientX - r.left)/r.width;
+      curr = Math.min(allSlides.length-1, Math.max(0, Math.floor(p*allSlides.length)));
+      update();
+      tinyClick();
+    });
+
+    /* FULLSCREEN */
+    const fsBtn = document.getElementById("fsBtn");
+    function toggleFullscreen(){
+      if(!document.fullscreenElement){
+        document.documentElement.requestFullscreen().catch(()=>{});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+    fsBtn.addEventListener("click", toggleFullscreen);
+
+    document.addEventListener("fullscreenchange", ()=>{
+      fsBtn.innerHTML = document.fullscreenElement
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+          </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 15v6h-6"/><path d="M3 9V3h6"/>
+          </svg>`;
+    });
+
+    /* TINY CLICK SOUND */
+    let audioCtx = null;
+    function tinyClick(){
+      try{
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.value = 1200;
+        g.gain.value = 0.008;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + 0.02);
+      }catch(err){}
+    }
+
+    /* LOADER */
+    window.addEventListener("load", ()=>{
+      const loader = document.getElementById("loader");
+      const loaderBar = document.getElementById("loaderBar");
+      const loaderPercent = document.getElementById("loaderPercent");
+      let progress = 0;
+
+      const interval = setInterval(()=>{
+        progress += Math.random() * 15;
+        if(progress >= 100){
+          progress = 100;
+          clearInterval(interval);
+          setTimeout(()=>{
+            loader.classList.add("hide");
+            update();
+          }, 450);
+        }
+        loaderBar.style.width = progress + "%";
+        loaderPercent.textContent = Math.round(progress) + "%";
+      }, 100);
+    });
+
+    buildDots();
+  </script>
+</body>
+</html>

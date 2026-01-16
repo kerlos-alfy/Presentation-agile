@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agile Prime | Cinematic Boardroom Deck</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg-deeper:#000;
+      --bg-dark:#0a0a0a;
+      --gold:#d4af37;
+      --gold-bright:#ffd700;
+      --gold-dim:rgba(212,175,55,.26);
+      --text:#fff;
+      --muted:#a0a0a0;
+
+      --glass-border:rgba(255,255,255,.12);
+      --glass-bg:rgba(10,10,10,.72);
+      --card-shadow: 0 30px 70px -18px rgba(0,0,0,.92);
+
+      --ease:cubic-bezier(.16,1,.3,1);
+      --ease2:cubic-bezier(.45,.05,.55,.95);
+
+      --hdr-h: 80px;
+      --ftr-h: 80px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:"Manrope",sans-serif;
+      background: var(--bg-deeper);
+      color: var(--text);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* =========================
+       Cinematic Ambient Background
+    ========================== */
+    .bg-ambient{
+      position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden;
+      background:
+        radial-gradient(1200px 800px at 70% 25%, rgba(212,175,55,.10), transparent 60%),
+        radial-gradient(900px 700px at 20% 80%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(1100px 700px at 10% 10%, rgba(120,120,120,.10), transparent 55%),
+        linear-gradient(#000, #050505);
+    }
+
+    .bg-grid{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(212,175,55,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,.05) 1px, transparent 1px);
+      background-size: 90px 90px;
+      opacity:.32;
+      mask-image: radial-gradient(circle at center, #000 20%, transparent 72%);
+      animation: gridPulse 9s ease-in-out infinite;
+      transform: translateZ(0);
+    }
+    @keyframes gridPulse{0%,100%{opacity:.22}50%{opacity:.45}}
+
+    .bg-orb{
+      position:absolute; border-radius:50%;
+      filter: blur(130px);
+      opacity:.55;
+      animation: floatOrb 26s infinite alternate var(--ease);
+      transform: translateZ(0);
+    }
+    .orb-1{top:-35%; left:10%; width:70vw; height:70vw; background: radial-gradient(circle, var(--gold-dim) 0%, rgba(212,175,55,.08) 50%, transparent 70%);}
+    .orb-2{bottom:-35%; right:0%; width:62vw; height:62vw; background: radial-gradient(circle, rgba(120,120,120,.35) 0%, transparent 70%); animation-delay:-8s;}
+    .orb-3{top:45%; left:52%; width:52vw; height:52vw; background: radial-gradient(circle, rgba(212,175,55,.12) 0%, transparent 70%); animation-delay:-15s; transform: translate(-50%,-50%);}
+
+    @keyframes floatOrb{
+      0%{transform: translate3d(0,0,0) scale(1) rotate(0deg)}
+      50%{transform: translate3d(55px,-35px,0) scale(1.12) rotate(5deg)}
+      100%{transform: translate3d(-28px,48px,0) scale(.96) rotate(-4deg)}
+    }
+
+    /* film grain + vignette */
+    .film{
+      position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 2px, transparent 4px);
+      mix-blend-mode: overlay;
+      opacity:.11;
+      animation: grain 1.7s steps(2) infinite;
+    }
+    @keyframes grain{
+      0%{transform: translate3d(0,0,0)}
+      25%{transform: translate3d(-2%,1%,0)}
+      50%{transform: translate3d(1%,-2%,0)}
+      75%{transform: translate3d(2%,2%,0)}
+      100%{transform: translate3d(0,0,0)}
+    }
+
+    /* subtle dust particles */
+    .particles{position:absolute; inset:0; overflow:hidden}
+    .particle{
+      position:absolute;
+      width:3px; height:3px; border-radius:50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold), 0 0 22px var(--gold-dim);
+      opacity:0;
+      animation: particleFloat 14s infinite ease-in-out;
+    }
+    @keyframes particleFloat{
+      0%{transform: translateY(120vh) translateX(0) scale(0); opacity:0}
+      10%{opacity:.7}
+      90%{opacity:.25}
+      100%{transform: translateY(-120vh) translateX(110px) scale(1); opacity:0}
+    }
+
+    /* =========================
+       Header / Footer (Boardroom)
+    ========================== */
+    .deck-header{
+      height: var(--hdr-h);
+      padding: 18px 54px;
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1px solid var(--glass-border);
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(26px);
+      box-shadow: 0 10px 40px rgba(0,0,0,.55);
+      position:relative;
+      z-index:100;
+    }
+    .deck-header::after{
+      content:"";
+      position:absolute; left:0; bottom:0; height:2px; width:100%;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,.55), transparent);
+      opacity:.65;
+      animation: headerScan 4.5s ease-in-out infinite;
+      transform-origin:center;
+    }
+    @keyframes headerScan{0%,100%{filter:blur(0); opacity:.35}50%{filter:blur(.6px); opacity:.85}}
+
+    .brand{
+      font-family:"Playfair Display",serif;
+      font-size:1.65rem;
+      letter-spacing:.14em;
+      font-weight:700;
+      text-transform:uppercase;
+      text-shadow: 0 0 22px rgba(212,175,55,.45);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .brand span{color:var(--gold)}
+    .tagline{
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      color: var(--muted);
+      display:flex; align-items:center; gap:12px;
+      white-space:nowrap;
+    }
+    .tagline b{color:#fff}
+    .tagline::before{
+      content:"";
+      width:46px; height:1px;
+      background: linear-gradient(90deg, rgba(212,175,55,.9), transparent);
+      opacity:.9;
+    }
+
+    .deck-footer{
+      height: var(--ftr-h);
+      padding: 0 54px;
+      display:flex; justify-content:space-between; align-items:center;
+      border-top:1px solid var(--glass-border);
+      background: rgba(0,0,0,.70);
+      backdrop-filter: blur(26px);
+      box-shadow: 0 -10px 40px rgba(0,0,0,.55);
+      z-index:100;
+    }
+
+    .progress-track{
+      width: 240px; height: 3px; border-radius:4px;
+      background: rgba(255,255,255,.14);
+      overflow:hidden;
+      box-shadow: inset 0 1px 8px rgba(0,0,0,.55);
+    }
+    .progress-bar{
+      height:100%; width:0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+      background-size: 200% 100%;
+      animation: shimmer 2s ease infinite;
+      box-shadow: 0 0 18px rgba(212,175,55,.65);
+      transition: width .55s ease;
+    }
+    @keyframes shimmer{0%,100%{background-position:0% center}50%{background-position:100% center}}
+
+    .nav{
+      display:flex; align-items:center; gap:22px;
+    }
+    .counter{
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      letter-spacing: 2px;
+      font-weight:600;
+      user-select:none;
+    }
+
+    .btn{
+      width:56px; height:56px; border-radius:50%;
+      border: 2px solid rgba(255,255,255,.18);
+      background: rgba(10,10,10,.72);
+      color:#fff;
+      display:grid; place-items:center;
+      cursor:pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+      transition: transform .35s ease, background .35s ease, border-color .35s ease, color .35s ease;
+    }
+    .btn::before{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle, rgba(212,175,55,.25), transparent 55%);
+      opacity:0;
+      transition: opacity .35s ease;
+    }
+    .btn:hover{transform: scale(1.12) rotate(4deg); border-color: rgba(212,175,55,.8); background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color:#000}
+    .btn:hover::before{opacity:1}
+    .btn:active{transform: scale(1.06)}
+
+    /* =========================
+       Stage / Slides
+    ========================== */
+    .stage{
+      flex:1;
+      position:relative;
+      perspective: 2100px;
+      overflow:hidden;
+    }
+
+    /* “boardroom lighting” sweep */
+    .sweep{
+      position:absolute; inset:-40%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.06) 45%, transparent 55%);
+      transform: translateX(-60%) rotate(10deg);
+      animation: sweep 6.8s var(--ease2) infinite;
+      opacity:.55;
+      pointer-events:none;
+    }
+    @keyframes sweep{
+      0%{transform: translateX(-70%) rotate(10deg); opacity:.15}
+      35%{opacity:.55}
+      100%{transform: translateX(70%) rotate(10deg); opacity:.12}
+    }
+
+    .slide{
+      position:absolute; inset:0;
+      padding: 52px 64px;
+      display:grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap: 66px;
+      align-items:center;
+
+      opacity:0;
+      pointer-events:none;
+
+      /* cinematic enter */
+      transform: translate3d(0, 26px, -120px) rotateX(8deg) scale(.985);
+      filter: blur(14px);
+      transition: opacity .65s var(--ease), transform .85s var(--ease), filter .85s var(--ease);
+      will-change: transform, opacity, filter;
+    }
+
+    .slide.active{
+      opacity:1;
+      pointer-events:auto;
+      transform: translate3d(0,0,0) rotateX(0) scale(1);
+      filter: blur(0);
+      z-index:5;
+
+      /* camera drift */
+      animation: camDrift 10.5s var(--ease2) infinite alternate;
+    }
+    @keyframes camDrift{
+      0%{transform: translate3d(0,0,0) rotateX(0) scale(1)}
+      100%{transform: translate3d(6px,-6px,0) rotateX(0) scale(1.012)}
+    }
+
+    .slide.exiting{
+      opacity:0;
+      filter: blur(10px);
+      transform: translate3d(0, -18px, -160px) rotateX(-6deg) scale(.985);
+      transition: opacity .45s var(--ease), transform .55s var(--ease), filter .55s var(--ease);
+    }
+
+    /* Columns */
+    .content{position:relative}
+    .visual{position:relative}
+
+    /* Big index */
+    .index{
+      position:absolute; top:-64px; left:-36px;
+      font-family:"Playfair Display",serif;
+      font-size: 12.5rem;
+      line-height:1;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(212,175,55,.18);
+      opacity:.0;
+      transform: translateX(-70px) rotate(-4deg);
+      transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+      user-select:none;
+      pointer-events:none;
+    }
+    .active .index{opacity:1; transform: translateX(0) rotate(0deg)}
+
+    .eyebrow{
+      display:flex; align-items:center; gap:18px;
+      font-size:.82rem;
+      letter-spacing:.38em;
+      text-transform:uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      font-weight: 650;
+    }
+    .eyebrow::before{
+      content:"";
+      width:52px; height:2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      box-shadow: 0 0 12px var(--gold-dim);
+    }
+
+    .title{
+      font-family:"Playfair Display",serif;
+      font-size: 3.9rem;
+      line-height:1.08;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 18px rgba(0,0,0,.55);
+    }
+    .title span{color:var(--gold); font-style:italic; position:relative}
+    .title span::after{
+      content:"";
+      position:absolute; left:0; bottom:-6px;
+      height:3px; width:0%;
+      background: var(--gold);
+      box-shadow: 0 0 16px rgba(212,175,55,.75);
+      transition: width 1.4s var(--ease);
+    }
+    .active .title span::after{width:100%}
+
+    .desc{
+      font-size: 1.12rem;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 620px;
+      border-left: 2px solid rgba(212,175,55,.22);
+      padding-left: 22px;
+      margin-bottom: 26px;
+      position:relative;
+    }
+    .desc::before{
+      content:"";
+      position:absolute; left:-2px; top:0;
+      width:2px; height:0%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(212,175,55,.8);
+      transition: height 1.2s var(--ease);
+    }
+    .active .desc::before{height:100%}
+
+    /* reveal */
+    .mask{overflow:hidden; display:block}
+    .reveal{
+      display:inline-block;
+      transform: translate3d(0, 135%, 0);
+      opacity:0;
+      transition: transform .78s var(--ease), opacity .55s var(--ease);
+      will-change: transform, opacity;
+    }
+    .active .reveal{transform: translate3d(0,0,0); opacity:1}
+    .d1 .reveal{transition-delay:.08s}
+    .d2 .reveal{transition-delay:.18s}
+    .d3 .reveal{transition-delay:.30s}
+    .d4 .reveal{transition-delay:.42s}
+
+    /* bullets */
+    .bullets{list-style:none; display:flex; flex-direction:column; gap:14px}
+    .bullets li{
+      position:relative;
+      padding-left:28px;
+      font-size:1.03rem;
+      color:#d8d8d8;
+      opacity:0;
+      transform: translateX(-18px);
+      transition: opacity .55s var(--ease), transform .55s var(--ease);
+    }
+    .active .bullets li{opacity:1; transform: translateX(0)}
+    .active .bullets li:nth-child(1){transition-delay:.40s}
+    .active .bullets li:nth-child(2){transition-delay:.52s}
+    .active .bullets li:nth-child(3){transition-delay:.64s}
+    .bullets li::before{
+      content:"◆";
+      position:absolute; left:0; top:1px;
+      color: var(--gold);
+      opacity:.85;
+      text-shadow: 0 0 14px rgba(212,175,55,.55);
+    }
+
+    /* =========================
+       Visual Cards (Boardroom)
+    ========================== */
+    .visual-wrap{
+      position:relative;
+      width:100%;
+      height:100%;
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+      transition: clip-path 1.2s var(--ease) .2s;
+    }
+    .active .visual-wrap{
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .glass{
+      position:relative;
+      height: 100%;
+      min-height: 460px;
+      border-radius: 26px;
+      border: 1px solid var(--glass-border);
+      background: linear-gradient(135deg, rgba(24,24,24,.72), rgba(0,0,0,.92));
+      box-shadow: var(--card-shadow), 0 0 0 1px rgba(212,175,55,.10) inset;
+      overflow:hidden;
+      transform-style: preserve-3d;
+      transition: transform .55s ease, box-shadow .55s ease, border-color .55s ease;
+    }
+    .glass:hover{
+      transform: translateY(-6px) rotateX(2deg);
+      border-color: rgba(212,175,55,.34);
+      box-shadow: 0 42px 90px -24px rgba(0,0,0,.95), 0 0 0 1px rgba(212,175,55,.18) inset;
+    }
+
+    .bgimg{
+      position:absolute; inset:0;
+      background-size:cover; background-position:center;
+      filter: grayscale(85%) brightness(.42) contrast(1.2);
+      transform: scale(1.12);
+      transition: transform 12s ease, filter 1.2s ease;
+    }
+    .active .bgimg{
+      transform: scale(1.00);
+      filter: grayscale(70%) brightness(.50) contrast(1.15);
+    }
+    .glass:hover .bgimg{
+      transform: scale(1.05);
+      filter: grayscale(55%) brightness(.56) contrast(1.1);
+    }
+
+    /* lighting overlay */
+    .glass::after{
+      content:"";
+      position:absolute; inset:-20%;
+      background: radial-gradient(circle at 30% 10%, rgba(255,255,255,.12), transparent 45%);
+      opacity:.75;
+      mix-blend-mode: overlay;
+      pointer-events:none;
+      transform: translateZ(0);
+    }
+
+    .gcontent{
+      position:relative; z-index:1;
+      height:100%;
+      padding: 30px;
+      display:flex; flex-direction:column; justify-content:center;
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.65));
+      backdrop-filter: blur(1px);
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ibox{
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .4s ease, background .4s ease, border-color .4s ease, box-shadow .4s ease;
+    }
+    .ibox::before{
+      content:"";
+      position:absolute; left:-120%; top:0;
+      width:120%; height:2px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,.9), transparent);
+      opacity:.7;
+      transition: left .6s ease;
+    }
+    .ibox:hover{
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(212,175,55,.20);
+      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+    }
+    .ibox:hover::before{left:120%}
+
+    .lab{
+      font-size:.68rem;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+      color: var(--gold);
+      font-weight:700;
+      margin-bottom: 7px;
+    }
+    .val{
+      font-size:1.12rem;
+      font-weight:800;
+      color:#fff;
+    }
+    .sub{
+      font-size:.82rem;
+      margin-top:4px;
+      color: var(--muted);
+    }
+
+    /* =========================
+       Cover slide
+    ========================== */
+    .cover{
+      grid-template-columns: 1fr;
+      text-align:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap: 16px;
+    }
+    .cover h1{
+      font-family:"Playfair Display",serif;
+      font-size: 6.6rem;
+      line-height:1;
+      background: linear-gradient(135deg, #fff 0%, var(--gold) 45%, #fff 100%);
+      background-size:200% auto;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow: 0 0 60px rgba(212,175,55,.22);
+      animation: coverShimmer 4.3s ease-in-out infinite;
+    }
+    @keyframes coverShimmer{0%,100%{background-position:0% center}50%{background-position:100% center}}
+    .cover .subtitle{
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight:700;
+      font-size: 1.18rem;
+    }
+    .cover .line{
+      width: 92px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 16px rgba(212,175,55,.85);
+      opacity:.85;
+      margin: 10px 0 8px;
+    }
+    .cover .pitch{
+      color: var(--muted);
+      max-width: 920px;
+      font-size: 1.7rem;
+      line-height: 1.55;
+    }
+
+    /* =========================
+       Portfolio grid slides
+    ========================== */
+    .portfolio{
+      grid-template-columns: 1fr;
+      align-items: start;
+      display:flex;
+      flex-direction:column;
+      gap: 18px;
+      padding-top: 26px;
+    }
+
+    .phead{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 20px;
+    }
+    .phead h2{
+      font-family:"Playfair Display",serif;
+      font-size: 2.6rem;
+      margin:0;
+    }
+    .phead .mini-index{
+      font-family:"Playfair Display",serif;
+      font-size: 4rem;
+      color: rgba(255,255,255,.22);
+      letter-spacing:2px;
+      user-select:none;
+    }
+
+    .pgrid{
+      width:100%;
+      height:100%;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 26px;
+      padding-bottom: 18px;
+    }
+
+    .pcard{
+      position:relative;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background:#050505;
+      overflow:hidden;
+      cursor:pointer;
+      opacity:0;
+      transform: translateY(34px) scale(.95);
+      transition: transform .55s var(--ease), border-color .55s ease, box-shadow .55s ease, opacity .55s var(--ease);
+      will-change: transform, opacity;
+    }
+    .active .pcard{
+      opacity:1;
+      transform: translateY(0) scale(1);
+    }
+    .active .pcard:nth-child(1){transition-delay:.16s}
+    .active .pcard:nth-child(2){transition-delay:.26s}
+    .active .pcard:nth-child(3){transition-delay:.36s}
+    .active .pcard:nth-child(4){transition-delay:.46s}
+    .active .pcard:nth-child(5){transition-delay:.56s}
+    .active .pcard:nth-child(6){transition-delay:.66s}
+
+    .pcard:hover{
+      border-color: rgba(212,175,55,.85);
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 28px 70px rgba(0,0,0,.95), 0 0 0 1px rgba(212,175,55,.25) inset;
+      z-index: 10;
+    }
+
+    .pcard::after{
+      content:"";
+      position:absolute; top:-60%; left:-160%;
+      width:100%; height:220%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,.14), transparent);
+      transform: rotate(45deg);
+      transition: left .85s ease;
+      pointer-events:none;
+    }
+    .pcard:hover::after{left:160%}
+
+    .pimg{
+      position:absolute; inset:0;
+      background-size:cover; background-position:center;
+      filter: grayscale(45%) brightness(.65);
+      transition: transform .85s ease, filter .5s ease;
+    }
+    .pcard:hover .pimg{transform: scale(1.16) rotate(2deg); filter: grayscale(0%) brightness(.86)}
+
+    .pover{
+      position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.62) 45%, transparent 85%);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding: 26px;
+      transition: background .45s ease;
+    }
+    .pcard:hover .pover{
+      background: linear-gradient(to top, rgba(0,0,0,.98) 12%, rgba(0,0,0,.72) 55%, transparent 92%);
+    }
+
+    .ptag{
+      position:absolute;
+      top:18px; right:18px;
+      font-size:.64rem;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(0,0,0,.75);
+      border: 1px solid rgba(212,175,55,.25);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.45);
+      transition: all .35s ease;
+    }
+    .pcard:hover .ptag{
+      background: rgba(212,175,55,.18);
+      border-color: rgba(212,175,55,.75);
+      box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 26px rgba(212,175,55,.20);
+    }
+
+    .ptitle{
+      font-family:"Playfair Display",serif;
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      transform: translateY(12px);
+      transition: transform .45s ease;
+      text-shadow: 0 2px 12px rgba(0,0,0,.85);
+    }
+    .psub{
+      font-size:.86rem;
+      color:#d0d0d0;
+      opacity:.9;
+      transform: translateY(12px);
+      transition: transform .45s ease;
+    }
+    .pdesc{
+      margin-top: 0;
+      font-size:.82rem;
+      line-height:1.5;
+      color: var(--muted);
+      max-height:0;
+      opacity:0;
+      overflow:hidden;
+      transition: max-height .55s ease, opacity .55s ease, margin-top .55s ease;
+    }
+    .pcard:hover .ptitle,.pcard:hover .psub{transform: translateY(0)}
+    .pcard:hover .pdesc{max-height: 80px; opacity:1; margin-top: 10px}
+
+    /* =========================
+       Responsive
+    ========================== */
+    @media (max-width: 1024px){
+      body{overflow:auto}
+      .stage{overflow:auto}
+      .slide{
+        position:relative;
+        min-height: calc(100vh - var(--hdr-h) - var(--ftr-h));
+        display:flex;
+        flex-direction:column;
+        padding: 28px;
+        gap: 28px;
+      }
+      .visual-wrap{clip-path: none; transition:none}
+      .glass{min-height: 360px}
+      .title{font-size: 2.8rem}
+      .cover h1{font-size: 4.2rem}
+      .cover .pitch{font-size: 1.22rem}
+      .pgrid{grid-template-columns: 1fr; grid-template-rows:auto}
+      .pcard{height: 250px}
+      .index{font-size: 7rem; top: -10px; left: -10px}
+      .deck-header,.deck-footer{padding: 0 24px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-ambient">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="film"></div>
+
+  <header class="deck-header">
+    <div class="brand">Agile <span>Prime</span></div>
+    <div class="tagline">Engineered for <b>Predictability</b></div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="sweep"></div>
+
+    <!-- 01 Cover -->
+    <section class="slide cover active" data-slide="1">
+      <span class="mask d1"><span class="reveal"><h1>Agile <span style="color:var(--gold)">Prime</span></h1></span></span>
+      <span class="mask d2"><span class="reveal"><div class="subtitle">General Contracting L.L.C</div></span></span>
+      <div class="line"></div>
+      <span class="mask d3"><span class="reveal"><div class="pitch">The Integrated Engineering Contractor for Complex Projects.</div></span></span>
+    </section>
+
+    <!-- 02 Mandate -->
+    <section class="slide" data-slide="2">
+      <div class="content">
+        <div class="index">02</div>
+        <div class="eyebrow mask d1"><span class="reveal">Corporate Mandate</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">Engineered for<br><span>Predictable Delivery</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            Agile Prime delivers construction excellence through direct engineering leadership. We combine technical expertise with in-house manpower to ensure consistent quality and absolute risk control.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Single-point responsibility for structure, MEP & finishes.</li>
+          <li>Decisions taken by senior engineers, not administrators.</li>
+          <li>Focus on quality, safety, and ISO standards.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax>
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070');"></div>
+            <div class="gcontent">
+              <div class="grid2">
+                <div class="ibox"><div class="lab">Est. Legacy</div><div class="val">1996</div><div class="sub">UAE Roots</div></div>
+                <div class="ibox"><div class="lab">Workforce</div><div class="val">750+</div><div class="sub">In-House Staff</div></div>
+                <div class="ibox"><div class="lab">Regions</div><div class="val">UAE · KSA · EG</div><div class="sub">Regional Reach</div></div>
+                <div class="ibox"><div class="lab">Certification</div><div class="val">ISO 9001</div><div class="sub">14001 & 45001</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Identity -->
+    <section class="slide" data-slide="3">
+      <div class="content">
+        <div class="index">03</div>
+        <div class="eyebrow mask d1"><span class="reveal">Identity</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">Engineering-Led<br><span>Execution Model</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            Our mandate is simple: when engineers lead the process and own the manpower, execution becomes predictable. We rely on our own workforce across all disciplines.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Engineering ownership from planning to handover.</li>
+          <li>In-house teams across core trades.</li>
+          <li>Measured performance, controlled risk.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax>
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2071');"></div>
+            <div class="gcontent" style="justify-content:flex-start">
+              <div class="lab" style="color:#fff; margin-bottom:12px; text-align:center;">In-House Disciplines</div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="ibox"><div class="val">Civil & Structure</div><div class="sub">Concrete & Formwork Teams</div></div>
+                <div class="ibox"><div class="val">MEP Services</div><div class="sub">HVAC, Electrical, Fire Systems</div></div>
+                <div class="ibox"><div class="val">Finishing & Fit-Out</div><div class="sub">Turnkey Interiors</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Ecosystem -->
+    <section class="slide" data-slide="4">
+      <div class="content">
+        <div class="index">04</div>
+        <div class="eyebrow mask d1"><span class="reveal">Ecosystem</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">One Group.<br><span>Six Specialists</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            Agile Prime operates as a unified main contracting entity built on the strength of six specialized companies, creating one complete contractor.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Unified governance and delivery standards.</li>
+          <li>Specialist capability under one umbrella.</li>
+          <li>Faster mobilization, tighter control.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax>
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1581094794329-cd1361ddee21?q=80&w=2000');"></div>
+            <div class="gcontent">
+              <div class="grid2">
+                <div class="ibox"><div class="lab">Civil (UAE)</div><div class="val">Rwad Al Mustaqbal</div></div>
+                <div class="ibox"><div class="lab">Fit-Out</div><div class="val">Deft Experts</div></div>
+                <div class="ibox"><div class="lab">MEP</div><div class="val">Makany Electro</div></div>
+                <div class="ibox"><div class="lab">KSA</div><div class="val">Agile Holding</div></div>
+                <div class="ibox"><div class="lab">Materials</div><div class="val">MTG Trading</div></div>
+                <div class="ibox"><div class="lab">Lighting</div><div class="val">Ro Light</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Portfolio 1 -->
+    <section class="slide portfolio" data-slide="5">
+      <div class="phead">
+        <div>
+          <div class="eyebrow mask d1"><span class="reveal">Portfolio (1/3)</span></div>
+          <div class="mask d2"><span class="reveal"><h2>High-Rise & Towers</h2></span></div>
+        </div>
+        <div class="mini-index">05</div>
+      </div>
+
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea904ac66de?q=80&w=2009');"></div>
+          <div class="ptag">Downtown</div>
+          <div class="pover">
+            <div class="ptitle">Address Sky View</div>
+            <div class="psub">Client: EMAAR</div>
+            <div class="pdesc">61 Floors. Twin-tower hotel & residence complex.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=2069');"></div>
+          <div class="ptag">Business Bay</div>
+          <div class="pover">
+            <div class="ptitle">Damac Paramount</div>
+            <div class="psub">Client: DAMAC</div>
+            <div class="pdesc">4 Towers complex. Luxury hotel/residences.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1559132062-10d96d744b63?q=80&w=2070');"></div>
+          <div class="ptag">Business Bay</div>
+          <div class="pover">
+            <div class="ptitle">Binghatti Skyrise</div>
+            <div class="psub">Client: BINGHATTI</div>
+            <div class="pdesc">Trio of 48-story towers with diamond crowns.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=2074');"></div>
+          <div class="ptag">Dubai</div>
+          <div class="pover">
+            <div class="ptitle">Skyblade</div>
+            <div class="psub">Client: BINGHATTI</div>
+            <div class="pdesc">Bold architectural statement. Luxury homes.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1575373307139-4b3f1b4b22b8?q=80&w=2070');"></div>
+          <div class="ptag">Downtown</div>
+          <div class="pover">
+            <div class="ptitle">Fountain View</div>
+            <div class="psub">Client: EMAAR</div>
+            <div class="pdesc">Address Hotel & Residences. Formwork & Steel.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070');"></div>
+          <div class="ptag">JVC</div>
+          <div class="pover">
+            <div class="ptitle">Westwood Grande</div>
+            <div class="psub">Client: IMTIAZ</div>
+            <div class="pdesc">14-storey residential development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Portfolio 2 -->
+    <section class="slide portfolio" data-slide="6">
+      <div class="phead">
+        <div>
+          <div class="eyebrow mask d1"><span class="reveal">Portfolio (2/3)</span></div>
+          <div class="mask d2"><span class="reveal"><h2>Hospitality & Leisure</h2></span></div>
+        </div>
+        <div class="mini-index">06</div>
+      </div>
+
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070');"></div>
+          <div class="ptag">Al Jaddaf</div>
+          <div class="pover">
+            <div class="ptitle">Rotana Jaddaf</div>
+            <div class="psub">Client: WAFI GROUP</div>
+            <div class="pdesc">318 rooms, 5-star hotel. Full Fit-Out works.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070');"></div>
+          <div class="ptag">Egypt</div>
+          <div class="pover">
+            <div class="ptitle">Kempinski Soma Bay</div>
+            <div class="psub">Client: Soma Bay Dev</div>
+            <div class="pdesc">7,000 m2 fortress-style hotel. MEP Works.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=2070');"></div>
+          <div class="ptag">Sheikh Zayed Rd</div>
+          <div class="pover">
+            <div class="ptitle">Flora Hotel</div>
+            <div class="psub">Client: CONCORD</div>
+            <div class="pdesc">186 keys, 131,000 Sq. Ft. Luxury hotel.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070');"></div>
+          <div class="ptag">Waterfront</div>
+          <div class="pover">
+            <div class="ptitle">Intercity Hotel</div>
+            <div class="psub">Client: Private</div>
+            <div class="pdesc">201 rooms. First Intercity in UAE.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=2070');"></div>
+          <div class="ptag">Dubai Islands</div>
+          <div class="pover">
+            <div class="ptitle">Beach Walk</div>
+            <div class="psub">Client: IMTIAZ</div>
+            <div class="pdesc">80 premium units, beachfront lifestyle.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1533414417583-f019b7ac81eb?q=80&w=2070');"></div>
+          <div class="ptag">North Coast</div>
+          <div class="pover">
+            <div class="ptitle">Marassi Emaar</div>
+            <div class="psub">Client: EMAAR</div>
+            <div class="pdesc">Upscale community & leisure development.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Portfolio 3 -->
+    <section class="slide portfolio" data-slide="7">
+      <div class="phead">
+        <div>
+          <div class="eyebrow mask d1"><span class="reveal">Portfolio (3/3)</span></div>
+          <div class="mask d2"><span class="reveal"><h2>Commercial & Infrastructure</h2></span></div>
+        </div>
+        <div class="mini-index">07</div>
+      </div>
+
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=2073');"></div>
+          <div class="ptag">Healthcare</div>
+          <div class="pover">
+            <div class="ptitle">Saudi German Hospital</div>
+            <div class="psub">Client: SGH</div>
+            <div class="pdesc">300-bed facility, 90,000 sqm plot. Fit-Out.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef526b0042a0?q=80&w=2070');"></div>
+          <div class="ptag">Data Center</div>
+          <div class="pover">
+            <div class="ptitle">Etisalat DC</div>
+            <div class="psub">Client: e&</div>
+            <div class="pdesc">6.5MW IT load expansion. Structure.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1610998993264-16db4924c2bb?q=80&w=2070');"></div>
+          <div class="ptag">Iconic</div>
+          <div class="pover">
+            <div class="ptitle">Palm Jebel Ali</div>
+            <div class="psub">Client: PJA</div>
+            <div class="pdesc">Luxury waterfront living development.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1519567241046-7f570eee3c9e?q=80&w=2070');"></div>
+          <div class="ptag">Retail</div>
+          <div class="pover">
+            <div class="ptitle">CFC Mall (Cairo)</div>
+            <div class="psub">Client: AL-FUTTAIM</div>
+            <div class="pdesc">222,130 m2 leasable area mega-mall.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070');"></div>
+          <div class="ptag">Industrial</div>
+          <div class="pover">
+            <div class="ptitle">Halliburton Workshop</div>
+            <div class="psub">Client: Halliburton</div>
+            <div class="pdesc">2,000 m2 Kattameya facility. Full MEP.</div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?q=80&w=2076');"></div>
+          <div class="ptag">Retail</div>
+          <div class="pover">
+            <div class="ptitle">Dragon Mart Exp.</div>
+            <div class="psub">Client: NAKHEEL</div>
+            <div class="pdesc">Two floors retail expansion. Fit-Out.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Trusted -->
+    <section class="slide" data-slide="8">
+      <div class="content">
+        <div class="index">08</div>
+        <div class="eyebrow mask d1"><span class="reveal">Trusted By</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">Industry<br><span>Leaders</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            We work with trusted clients and partners across the UAE, Egypt, and Saudi Arabia, delivering value at every scale.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Long-term delivery partnerships.</li>
+          <li>High-trust enterprise environments.</li>
+          <li>Repeat business and referrals.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax>
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=2074');"></div>
+            <div class="gcontent">
+              <div class="grid2">
+                <div class="ibox"><div class="val">EMAAR</div></div>
+                <div class="ibox"><div class="val">DAMAC</div></div>
+                <div class="ibox"><div class="val">NAKHEEL</div></div>
+                <div class="ibox"><div class="val">BINGHATTI</div></div>
+                <div class="ibox"><div class="val">IMTIAZ</div></div>
+                <div class="ibox"><div class="val">AL-FUTTAIM</div></div>
+                <div class="ibox"><div class="val">ORASCOM</div></div>
+                <div class="ibox"><div class="val">ACC</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Certified -->
+    <section class="slide" data-slide="9">
+      <div class="content">
+        <div class="index">09</div>
+        <div class="eyebrow mask d1"><span class="reveal">Assurance</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">Certified<br><span>Excellence</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            Our execution is governed by strict ISO standards. We implement a zero-defect policy and a zero-accident goal on every site.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Standardized processes and audits.</li>
+          <li>Safety-first culture on site.</li>
+          <li>Quality gates and inspections.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax>
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2070');"></div>
+            <div class="gcontent">
+              <div class="grid2">
+                <div class="ibox"><div class="lab">Quality</div><div class="val">ISO 9001</div><div class="sub">Mgmt Systems</div></div>
+                <div class="ibox"><div class="lab">Environment</div><div class="val">ISO 14001</div><div class="sub">Env. Mgmt</div></div>
+                <div class="ibox"><div class="lab">Safety</div><div class="val">ISO 45001</div><div class="sub">H&S Mgmt</div></div>
+                <div class="ibox"><div class="lab">Policy</div><div class="val">Zero Accident</div><div class="sub">Mandatory PPE</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Workforce -->
+    <section class="slide" data-slide="10">
+      <div class="content">
+        <div class="index">10</div>
+        <div class="eyebrow mask d1"><span class="reveal">Resources</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">Powered by<br><span>Our Workforce</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            With over 750 in-house workers and growing, we ensure rapid mobilization and consistent standards across all project sites.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Rapid mobilization across regions.</li>
+          <li>Trade consistency and supervision.</li>
+          <li>Stronger control of delivery risk.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax>
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070');"></div>
+            <div class="gcontent">
+              <div class="lab">Growth Trajectory</div>
+              <div class="val" style="font-size:4rem; color:var(--gold); margin:10px 0;">750+</div>
+              <div class="sub">Current Workforce</div>
+
+              <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(255,255,255,.10);">
+                <div class="val">Regional Reach</div>
+                <div class="sub">UAE, Saudi Arabia, Egypt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Contact / Close -->
+    <section class="slide" data-slide="11">
+      <div class="content">
+        <div class="index">11</div>
+        <div class="eyebrow mask d1"><span class="reveal">Next Step</span></div>
+        <div class="mask d2"><span class="reveal"><h2 class="title">Ready to<br><span>Mobilize</span></h2></span></div>
+        <div class="mask d3"><span class="reveal">
+          <p class="desc">
+            Secure an integrated engineering team that owns the execution from day one. We build trust, deliver excellence, and create long-term value.
+          </p>
+        </span></div>
+        <ul class="bullets">
+          <li>Integrated delivery, one accountable line.</li>
+          <li>Engineering-led decisions on the ground.</li>
+          <li>Predictable delivery from day one.</li>
+        </ul>
+      </div>
+
+      <div class="visual">
+        <div class="visual-wrap">
+          <div class="glass" data-parallax style="border:2px solid rgba(212,175,55,.7)">
+            <div class="bgimg" style="background-image:url('https://images.unsplash.com/photo-1512632500708-1eaf43600b31?q=80&w=2070');"></div>
+            <div class="gcontent" style="text-align:center; background: rgba(0,0,0,.78)">
+              <div class="mask d1"><span class="reveal">
+                <div style="font-family:'Playfair Display'; font-size:2.25rem; text-shadow:0 0 30px rgba(212,175,55,.25);">Agile Prime</div>
+              </span></div>
+              <div class="mask d2"><span class="reveal">
+                <div style="font-size:.86rem; text-transform:uppercase; letter-spacing:4px; color:var(--gold); margin-top:6px;">General Contracting L.L.C</div>
+              </span></div>
+
+              <div style="height:18px"></div>
+              <div class="line" style="margin: 8px auto 22px;"></div>
+
+              <div class="mask d3"><span class="reveal">
+                <div style="font-weight:700; font-size:1.2rem;">Bay View Tower, Office 1708</div>
+                <div style="color:var(--muted); margin-top:6px;">Business Bay, Dubai – UAE</div>
+                <div style="height:18px"></div>
+                <div style="font-weight:800; font-size:1.35rem;">+971 4 394 1008</div>
+                <div style="color:var(--muted); margin-top:8px;">info@agileprimegc.com</div>
+                <div style="color:var(--muted);">www.agileprime-gc.com</div>
+              </span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="deck-footer">
+    <div class="progress-track"><div class="progress-bar" id="bar"></div></div>
+    <div class="nav">
+      <div class="counter"><span id="curr">01</span> / <span id="total">11</span></div>
+      <button class="btn" id="prev" aria-label="Previous">←</button>
+      <button class="btn" id="next" aria-label="Next">→</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const curr = document.getElementById("curr");
+    const totalEl = document.getElementById("total");
+    const bar = document.getElementById("bar");
+    const particles = document.getElementById("particles");
+    const stage = document.getElementById("stage");
+
+    let index = 0;
+    const total = slides.length;
+    totalEl.textContent = String(total);
+
+    // Particles
+    (function createParticles(){
+      const count = 34;
+      for(let i=0;i<count;i++){
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = (Math.random()*100) + "%";
+        p.style.animationDelay = (Math.random()*14) + "s";
+        p.style.animationDuration = (12 + Math.random()*10) + "s";
+        p.style.opacity = 0;
+        particles.appendChild(p);
+      }
+    })();
+
+    function updateUI(){
+      slides.forEach((s,i)=>{
+        if(i === index){
+          s.classList.add("active");
+          s.classList.remove("exiting");
+        }else{
+          s.classList.remove("active");
+        }
+      });
+
+      curr.textContent = String(index+1).padStart(2,"0");
+      bar.style.width = (((index+1)/total)*100) + "%";
+    }
+
+    function go(n){
+      if(n < 0) n = total - 1;
+      if(n >= total) n = 0;
+
+      const current = slides[index];
+      const next = slides[n];
+      if(current === next) return;
+
+      current.classList.add("exiting");
+      current.classList.remove("active");
+
+      index = n;
+
+      setTimeout(()=>{
+        slides.forEach(s => s.classList.remove("active"));
+        next.classList.add("active");
+        curr.textContent = String(index+1).padStart(2,"0");
+        bar.style.width = (((index+1)/total)*100) + "%";
+
+        setTimeout(()=> current.classList.remove("exiting"), 650);
+      }, 120);
+    }
+
+    // Buttons
+    document.getElementById("next").addEventListener("click", ()=>go(index+1));
+    document.getElementById("prev").addEventListener("click", ()=>go(index-1));
+
+    // Keyboard
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "ArrowRight" || e.key === " " || e.key === "Enter"){
+        e.preventDefault(); go(index+1);
+      }else if(e.key === "ArrowLeft"){
+        e.preventDefault(); go(index-1);
+      }else if(e.key >= "1" && e.key <= "9"){
+        const target = parseInt(e.key,10)-1;
+        if(target < total) go(target);
+      }
+    });
+
+    // Swipe
+    let sx=0, ex=0;
+    document.addEventListener("touchstart", e=>{ sx = e.changedTouches[0].screenX; }, {passive:true});
+    document.addEventListener("touchend", e=>{
+      ex = e.changedTouches[0].screenX;
+      if(ex < sx - 50) go(index+1);
+      if(ex > sx + 50) go(index-1);
+    }, {passive:true});
+
+    // Wheel (soft)
+    let wheelT;
+    document.addEventListener("wheel", (e)=>{
+      clearTimeout(wheelT);
+      wheelT = setTimeout(()=>{
+        if(e.deltaY > 0) go(index+1);
+        else if(e.deltaY < 0) go(index-1);
+      }, 60);
+    }, {passive:true});
+
+    // Parallax (Boardroom)
+    const strength = 18;
+    stage.addEventListener("mousemove", (e)=>{
+      const w = window.innerWidth, h = window.innerHeight;
+      const x = (e.clientX / w - 0.5) * 2;
+      const y = (e.clientY / h - 0.5) * 2;
+
+      const active = slides[index];
+      const card = active.querySelector("[data-parallax]");
+      if(!card) return;
+
+      card.style.transform =
+        `translate3d(${x*strength}px, ${y*strength}px, 0) rotateX(${(-y*2)}deg) rotateY(${(x*2)}deg)`;
+    });
+
+    stage.addEventListener("mouseleave", ()=>{
+      const active = slides[index];
+      const card = active.querySelector("[data-parallax]");
+      if(card) card.style.transform = "translate3d(0,0,0) rotateX(0) rotateY(0)";
+    });
+
+    // init
+    updateUI();
+  </script>
+</body>
+</html>
