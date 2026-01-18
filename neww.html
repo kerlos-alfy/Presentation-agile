@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agile Prime | Cinematic Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+    :root {
+        --text: #ffffff;
+        --accent: #d4af37; /* Gold */
+        --dark-overlay: #0a0a0a;
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* حركة ناعمة جداً مثل أبل */
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+        background-color: #050505;
+        color: var(--text);
+        font-family: 'Mulish', sans-serif;
+        height: 100vh; overflow: hidden;
+    }
+
+    /* ===== BACKGROUND LAYER ===== */
+    .hero-bg { position: fixed; inset: 0; z-index: 0; }
+    
+    .bg-img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%; object-fit: cover;
+        opacity: 0; 
+        transform: scale(1.2); /* نبدأ بزووم كبير */
+        transition: opacity 1.2s ease-in-out, transform 8s linear;
+        filter: brightness(0.7) contrast(1.1);
+    }
+    
+    .bg-img.active {
+        opacity: 1; 
+        transform: scale(1); /* الصورة تصغر ببطء للداخل */
+    }
+    
+    /* Grain Overlay - لمسة سينمائية خشنة */
+    .grain {
+        position: fixed; inset: 0; pointer-events: none; z-index: 1;
+        opacity: 0.05;
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    }
+
+    /* ===== VIGNETTE & GRADIENT ===== */
+    .overlay {
+        position: fixed; inset: 0; pointer-events: none; z-index: 2;
+        background: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.1) 100%);
+    }
+
+    /* ===== UI LAYERS ===== */
+    .top-nav {
+        position: fixed; top: 40px; left: 6vw; z-index: 20;
+        display: flex; align-items: center; gap: 20px;
+        mix-blend-mode: difference; /* يخلي اللوجو ظاهر حتى لو الخلفية بيضاء */
+    }
+    .brand {
+        font-family: 'Bodoni Moda', serif; font-size: 1.5rem; letter-spacing: 1px; color: #fff;
+    }
+    .line { height: 1px; width: 40px; background: rgba(255,255,255,0.5); }
+
+    .content-layer {
+        position: relative; z-index: 10;
+        height: 100%; width: 100%;
+        display: flex; flex-direction: column; justify-content: center;
+        padding-left: 6vw;
+    }
+
+    /* ===== ANIMATION MASKS (السر في الفخامة) ===== */
+    /* هذا الكلاس يخفي النص إذا خرج عن حدوده */
+    .mask-box { overflow: hidden; display: block; }
+    
+    .slide-info { display: none; max-width: 700px; position: relative; }
+    .slide-info.active { display: block; }
+
+    /* Giant Background Number */
+    .big-num {
+        position: absolute;
+        top: -120px; left: -80px;
+        font-family: 'Bodoni Moda', serif;
+        font-size: 15rem;
+        opacity: 0; /* يبدأ مخفي */
+        color: rgba(255,255,255,0.03);
+        z-index: -1;
+        line-height: 1;
+        transform: translateY(50px);
+    }
+    .slide-info.active .big-num {
+        animation: floatUp 1.5s var(--ease-out) forwards;
+    }
+
+    /* Title Styling */
+    .slide-title {
+        font-family: 'Bodoni Moda', serif; font-size: 5.5rem; 
+        line-height: 1; margin-bottom: 20px; color: #fff;
+    }
+    .slide-title span { 
+        display: block; 
+        transform: translateY(110%); /* مخفي تحت */
+        transition: transform 1s var(--ease-out);
+    }
+    .slide-title i { font-style: italic; color: var(--accent); font-family: 'Bodoni Moda', serif; }
+
+    /* Description Styling */
+    .slide-desc {
+        font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.8);
+        margin-bottom: 50px; max-width: 500px;
+        transform: translateY(30px); opacity: 0;
+    }
+
+    /* Features / List */
+    .features {
+        display: flex; gap: 50px;
+        transform: translateY(30px); opacity: 0;
+    }
+    .feat-item h4 { 
+        font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; 
+        color: var(--accent); margin-bottom: 8px; 
+    }
+    .feat-item p { font-size: 1rem; color: #fff; font-family: 'Bodoni Moda', serif; }
+
+    /* ===== ANIMATION CLASSES (Triggered by JS) ===== */
+    .active .slide-title span { transform: translateY(0); transition-delay: 0.2s; }
+    
+    .active .slide-desc { 
+        animation: fadeSlide 1s var(--ease-out) 0.4s forwards; 
+    }
+    .active .features { 
+        animation: fadeSlide 1s var(--ease-out) 0.6s forwards; 
+    }
+
+    @keyframes fadeSlide {
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MODERN CONTROLS ===== */
+    .controls-area {
+        position: fixed; bottom: 50px; left: 6vw; z-index: 20;
+        display: flex; align-items: center; gap: 30px;
+    }
+
+    /* Modern Glass Buttons */
+    .btn-circle {
+        width: 60px; height: 60px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(5px);
+        color: #fff; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: 0.4s var(--ease-out);
+    }
+    .btn-circle:hover {
+        background: var(--accent); border-color: var(--accent); transform: scale(1.1);
+        color: #000;
+    }
+
+    /* Pagination Lines */
+    .pagination { display: flex; gap: 5px; align-items: flex-end; }
+    .page-line {
+        width: 40px; height: 2px; background: rgba(255,255,255,0.2);
+        transition: all 0.5s var(--ease-out);
+    }
+    .page-line.active { width: 80px; background: var(--accent); height: 2px; }
+
+    /* Client Logos styled differently */
+    .client-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+    .client-tag { 
+        border: 1px solid rgba(255,255,255,0.3); padding: 10px 20px; 
+        font-family: 'Bodoni Moda'; color: #fff; font-size: 0.9rem;
+        transition: 0.3s;
+    }
+    .client-tag:hover { background: #fff; color: #000; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .slide-title { font-size: 3rem; }
+        .big-num { font-size: 8rem; top: -60px; left: -20px; }
+        .features { flex-direction: column; gap: 20px; }
+        .controls-area { bottom: 30px; width: 90%; justify-content: space-between; }
+        .content-layer { padding-left: 20px; padding-right: 20px; }
+        .overlay { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 50%, #000 100%); }
+    }
+</style>
+</head>
+<body>
+
+<div class="hero-bg" id="bgContainer"></div>
+<div class="grain"></div> <div class="overlay"></div>
+
+<div class="top-nav">
+    <div class="brand">AGILE PRIME</div>
+    <div class="line"></div>
+    <div style="font-size: 0.75rem; letter-spacing: 2px; opacity: 0.7;">EST. PROFILE</div>
+</div>
+
+<div class="content-layer" id="textContainer">
+    </div>
+
+<div class="controls-area">
+    <div class="pagination" id="pagi"></div>
+    
+    <div style="display: flex; gap: 15px;">
+        <button class="btn-circle" id="prevBtn">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button class="btn-circle" id="nextBtn">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+</div>
+
+<script>
+const data = [
+    {
+        t1: "Engineering", t2: "Excellence",
+        d: "Agile Prime is an engineering-led main contracting group built from real execution, not assembled overnight.",
+        img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80",
+        f: [ { h: "Strategy", p: "Engineering First" }, { h: "System", p: "Integrated Power" } ]
+    },
+    {
+        t1: "Evolved", t2: "Execution",
+        d: "We are the consolidation of years of specialized execution under one accountable umbrella.",
+        img: "https://images.unsplash.com/photo-1506146332389-18140dc7b2fb?w=1600&q=80",
+        f: [ { h: "Depth", p: "Site History" }, { h: "Evidence", p: "Delivered Scope" } ]
+    },
+    {
+        t1: "Rwad", t2: "Al Mustaqbal",
+        d: "The group’s structural backbone. From heavy concrete execution to full turnkey project delivery.",
+        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80",
+        f: [ { h: "Projects", p: "Address Sky View" }, { h: "Delivery", p: "Turnkey Villas" } ]
+    },
+    {
+        t1: "Strategic", t2: "Partners",
+        d: "Collaborating with the region's most prestigious developers to shape the skyline.",
+        img: "https://images.unsplash.com/photo-1541976590-713941681591?w=1600&q=80",
+        type: "clients",
+        list: ["Emaar", "Damac", "Nakheel", "Binghatti"]
+    }
+];
+
+const bgCont = document.getElementById('bgContainer');
+const textCont = document.getElementById('textContainer');
+const pagiCont = document.getElementById('pagi');
+let curr = 0;
+
+function init() {
+    // 1. Build Images
+    bgCont.innerHTML = data.map((s, i) => 
+        `<img src="${s.img}" class="bg-img ${i===0?'active':''}">`
+    ).join('');
+
+    // 2. Build Pagination Lines
+    pagiCont.innerHTML = data.map((_, i) => 
+        `<div class="page-line ${i===0?'active':''}"></div>`
+    ).join('');
+
+    // 3. Build Text Slides
+    textCont.innerHTML = data.map((s, i) => {
+        let extra = '';
+        if(s.type === 'clients'){
+            extra = `<div class="client-grid features">
+                ${s.list.map(c => `<div class="client-tag">${c}</div>`).join('')}
+            </div>`;
+        } else {
+            extra = `<div class="features">
+                ${s.f.map(x => `
+                    <div class="feat-item">
+                        <h4>${x.h}</h4>
+                        <p>${x.p}</p>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        // Note: Using mask-box to hide the text initially for the slide-up effect
+        return `
+        <div class="slide-info ${i===0?'active':''}">
+            <div class="big-num">0${i+1}</div>
+            <h1 class="slide-title">
+                <span class="mask-box"><span>${s.t1}</span></span>
+                <span class="mask-box"><span><i>${s.t2}</i></span></span>
+            </h1>
+            <p class="slide-desc">${s.d}</p>
+            ${extra}
+        </div>
+        `;
+    }).join('');
+}
+
+function update() {
+    // Remove active class to reset animations
+    document.querySelectorAll('.bg-img').forEach((el, i) => el.classList.toggle('active', i === curr));
+    
+    // Handle Text: We remove 'active' then add it back after a tiny delay to restart CSS animations if needed
+    // But for simple switching, toggling is enough because display:none resets animations usually.
+    document.querySelectorAll('.slide-info').forEach((el, i) => {
+        el.classList.remove('active');
+        if(i === curr) {
+            // Force reflow specifically if we want to restart animation, 
+            // but since we hide/show, it works automatically in most browsers.
+            setTimeout(() => el.classList.add('active'), 10); 
+        }
+    });
+
+    // Update Pagination
+    document.querySelectorAll('.page-line').forEach((el, i) => el.classList.toggle('active', i === curr));
+}
+
+// Controls
+document.getElementById('nextBtn').addEventListener('click', () => {
+    curr = (curr + 1) % data.length; update();
+});
+document.getElementById('prevBtn').addEventListener('click', () => {
+    curr = (curr - 1 + data.length) % data.length; update();
+});
+document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+    if(e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+});
+
+init();
+</script>
+</body>
+</html>
